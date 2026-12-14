@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABC OS</title>
+<meta name="description" content="All Bedding Components operations: ottomans, timber and team, one login.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b3a78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ABC OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* ABC OS: one operations app. Ocean blue for the business, container red for ottomans, ply tan for timber.
+   App bar on top, tabs at the thumb on phones, every block a card on a soft grey ground. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eaeff4,#060c14);--sf:light-dark(#ffffff,#0e1926);--card:light-dark(#f3f6f9,#152334);
+--ink:light-dark(#0d1b2a,#e8eef5);--mut:light-dark(#4f5f70,#9fb0c2);--line:light-dark(#d9e0e7,#24364a);
+--sea:light-dark(#0a4ea3,#5b9cf0);--hero:#0b3a78;--box:light-dark(#c8321c,#ff7a5c);--ply:light-dark(#8a6526,#d9b27a);
+--ok:light-dark(#0f7b4d,#3fc28a);--warn:light-dark(#b4531a,#ff9a5c);--bad:light-dark(#c8321c,#ff7a5c);
+--hd:var(--sea);--hdbg:#0b3a78;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 22px rgba(16,24,40,.07)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+body[data-sec=ottomans]{--hd:var(--box);--hdbg:#9c2614}body[data-sec=timber]{--hd:var(--ply);--hdbg:#5e4318}
+body[data-sec=team],body[data-sec=ask]{--hd:var(--sea);--hdbg:#0b3a78}body[data-sec=admin]{--hd:light-dark(#0d1b2a,#e8eef5);--hdbg:#13202e}
+h1,h2,h3{font-stretch:112%;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(20px,2.4vw,24px);font-weight:800}h3{font-size:17px;font-weight:700}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+a{color:var(--sea)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-sec="home">
+
+<style>
+/* ---------- sign in ---------- */
+.gate{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#0b3a78;color:#fff}
+.gate .art{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vw,40px);padding:clamp(24px,5vw,64px);
+background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.14),transparent 60%),linear-gradient(160deg,#0d4a9a,#072a58)}
+.gate .art svg{display:block;width:min(100%,640px);height:auto}
+.gate .brand{position:relative;z-index:1}
+.gate .brand b{display:block;font-size:clamp(40px,7vw,72px);font-weight:800;font-stretch:118%;line-height:.95;letter-spacing:-.02em}
+.gate .brand span{display:block;margin-top:10px;font-size:17px;color:#cfe0f5;max-width:26em}
+.gate .side{display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:var(--sf);color:var(--ink)}
+.gate form{width:min(400px,100%);display:grid;gap:14px}
+.gate h1{font-size:28px}
+.fld{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.fld input,.fld select,.fld textarea{min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);font-weight:500;width:100%}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus-visible,.fld select:focus-visible,.fld textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--hd) 45%,transparent);border-color:var(--hd)}
+.pw{position:relative}.pw input{padding-right:72px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 10px;border:0;background:var(--card);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
+.err{color:var(--bad);font-weight:600;font-size:14px;min-height:1.2em;margin:0}
+.btn{min-height:46px;padding:0 18px;border:1.5px solid var(--line);background:var(--sf);border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--hd);border-color:var(--hd);color:#fff}.btn.wide{width:100%}.btn.sm{min-height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn:focus-visible,.lnk:focus-visible{outline:3px solid color-mix(in srgb,var(--hd) 55%,transparent);outline-offset:2px}
+.lnk{border:0;background:none;padding:6px 0;color:var(--sea);font-weight:700;cursor:pointer;text-align:left}
+@media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.gate .art{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:22px}.gate .brand b{font-size:44px}.gate .brand span{font-size:15px;margin-top:6px}}
+</style>
+<div id="gate" hidden>
+<div class="gate">
+<div class="art">
+<svg viewBox="0 0 800 260" aria-hidden="true">
+<g opacity=".18" fill="#fff"><rect x="0" y="236" width="800" height="4"/><rect x="40" y="236" width="60" height="4" fill="#0b3a78"/><rect x="220" y="236" width="60" height="4" fill="#0b3a78"/><rect x="400" y="236" width="60" height="4" fill="#0b3a78"/><rect x="580" y="236" width="60" height="4" fill="#0b3a78"/></g>
+<g transform="translate(30 70)">
+<rect x="0" y="0" width="470" height="140" rx="8" fill="#26313c"/>
+<rect x="6" y="9" width="458" height="122" fill="#e8402a"/>
+<g fill="rgba(255,255,255,.16)"><rect x="30" y="9" width="3" height="122"/><rect x="70" y="9" width="3" height="122"/><rect x="110" y="9" width="3" height="122"/><rect x="150" y="9" width="3" height="122"/><rect x="190" y="9" width="3" height="122"/><rect x="230" y="9" width="3" height="122"/><rect x="270" y="9" width="3" height="122"/><rect x="310" y="9" width="3" height="122"/><rect x="350" y="9" width="3" height="122"/><rect x="390" y="9" width="3" height="122"/><rect x="430" y="9" width="3" height="122"/></g>
+<text x="40" y="82" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="40" font-stretch="118%">ALL BEDDING</text>
+<text x="42" y="108" fill="rgba(255,255,255,.85)" font-family="Archivo,sans-serif" font-weight="700" font-size="15" letter-spacing="3">TIMBER · OTTOMANS · BRADFORD</text>
+<rect x="0" y="140" width="470" height="10" fill="#26313c"/>
+<g><circle cx="60" cy="168" r="20" fill="#1b232c"/><circle cx="60" cy="168" r="8" fill="#c3ccd5"/><circle cx="110" cy="168" r="20" fill="#1b232c"/><circle cx="110" cy="168" r="8" fill="#c3ccd5"/><circle cx="160" cy="168" r="20" fill="#1b232c"/><circle cx="160" cy="168" r="8" fill="#c3ccd5"/></g>
+</g>
+<g transform="translate(495 74)">
+<path d="M10 40 Q10 12 36 12 H108 Q124 12 129 28 L138 70 V146 H10 Z" fill="#f4f7fa"/>
+<path d="M92 34 H118 L127 72 H92 Z" fill="#9cc6ec"/><rect x="34" y="34" width="46" height="36" rx="5" fill="#9cc6ec"/>
+<rect x="0" y="146" width="146" height="10" fill="#26313c"/><rect x="124" y="122" width="14" height="8" rx="3" fill="#ffd34d"/>
+<circle cx="40" cy="164" r="20" fill="#1b232c"/><circle cx="40" cy="164" r="8" fill="#c3ccd5"/><circle cx="112" cy="164" r="20" fill="#1b232c"/><circle cx="112" cy="164" r="8" fill="#c3ccd5"/>
+</g>
+<g transform="translate(668 128)">
+<rect x="0" y="80" width="110" height="28" rx="2" fill="#d6ad6c"/><rect x="0" y="80" width="110" height="5" fill="rgba(80,50,10,.25)"/>
+<rect x="8" y="50" width="94" height="28" rx="2" fill="#e3c08a"/><rect x="8" y="50" width="94" height="5" fill="rgba(80,50,10,.2)"/>
+<rect x="18" y="20" width="76" height="28" rx="2" fill="#ecd3a4"/><rect x="18" y="20" width="76" height="5" fill="rgba(80,50,10,.18)"/>
+<g fill="#8a6526" opacity=".55"><rect x="6" y="90" width="98" height="2"/><rect x="14" y="60" width="82" height="2"/><rect x="24" y="30" width="64" height="2"/></g>
+</g>
+</svg>
+<div class="brand"><b>ABC&nbsp;OS</b><span>Ottomans, timber and the team, in one place. Ask Ahmed for your username and password.</span></div>
+</div>
+<div class="side">
+<form id="f-login" autocomplete="on" novalidate>
+<h1>Sign in</h1>
+<label class="fld">Username<input id="li-u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+<label class="fld">Password<span class="pw"><input id="li-p" name="password" type="password" autocomplete="current-password" required><button type="button" data-a="peek" data-for="li-p">Show</button></span></label>
+<p class="err" id="li-err" role="alert"></p>
+<button class="btn pri wide" id="li-go">Sign in</button>
+<button type="button" class="lnk" data-a="setup" id="li-setup" hidden>First time here? Set up the system</button>
+</form>
+<form id="f-setup" hidden novalidate>
+<h1>Set up ABC OS</h1>
+<p class="mut sm" style="margin:0">One time only. This makes you the owner: you create every other login.</p>
+<label class="fld">Setup code<input id="su-c" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" required></label>
+<label class="fld">Your name<input id="su-n" autocomplete="name" required></label>
+<label class="fld">Username<input id="su-u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label class="fld">Password (8 or more characters)<span class="pw"><input id="su-p" type="password" autocomplete="new-password" required><button type="button" data-a="peek" data-for="su-p">Show</button></span></label>
+<p class="err" id="su-err" role="alert"></p>
+<button class="btn pri wide">Create owner account</button>
+<button type="button" class="lnk" data-a="tologin">Back to sign in</button>
+</form>
+</div>
+</div>
+</div>
+
+<style>
+/* ---------- app shell ---------- */
+#shell{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) max(3vw,14px) 8px;background:color-mix(in srgb,var(--sf) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#0d4a9a,#072a58);display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-stretch:118%;font-size:14px;letter-spacing:-.02em}
+.ttl{min-width:0;flex:1}.ttl b{display:block;font-size:17px;font-weight:800;font-stretch:110%;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--card);color:var(--mut);white-space:nowrap;border:0;cursor:pointer}
+.sync.off{color:var(--bad)}
+.ava{width:40px;height:40px;border-radius:50%;flex:none;border:0;cursor:pointer;background:color-mix(in srgb,var(--hd) 16%,var(--sf));color:var(--hd);font-weight:800;font-size:14px}
+@media(max-width:420px){.sync{display:none}}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:color-mix(in srgb,var(--sf) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabbar a{display:grid;justify-items:center;gap:3px;padding:4px 2px;color:var(--mut);text-decoration:none;font-size:11.5px;font-weight:700;min-height:56px;-webkit-tap-highlight-color:transparent;position:relative}
+.tabbar .ic{display:grid;place-items:center;width:56px;height:32px;border-radius:999px;transition:background .2s}.tabbar svg{width:23px;height:23px}
+.tabbar a[aria-current=page]{color:var(--hd)}.tabbar a[aria-current=page] .ic{background:color-mix(in srgb,var(--hd) 15%,transparent)}
+.tabbar a:focus-visible{outline:3px solid var(--hd);outline-offset:-3px;border-radius:12px}
+.tabbar .dot{position:absolute;top:2px;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;line-height:18px;text-align:center}
+@media(min-width:900px){#shell{padding-bottom:24px}
+.tabbar{position:sticky;top:61px;bottom:auto;display:flex;gap:6px;padding:8px max(3vw,14px);border-top:0;border-bottom:1px solid var(--line)}
+.tabbar a{grid-auto-flow:column;gap:6px;align-items:center;padding:6px 16px 6px 6px;font-size:14.5px;min-height:44px;border-radius:999px}
+.tabbar .ic{width:32px;height:32px}.tabbar a[aria-current=page]{background:color-mix(in srgb,var(--hd) 12%,transparent)}.tabbar a[aria-current=page] .ic{background:none}
+.tabbar .dot{top:4px;left:28px}}
+main{max-width:1240px;margin:0 auto;padding:10px max(2.4vw,10px) 20px;display:grid;gap:14px}
+.card{background:var(--sf);border-radius:20px;padding:clamp(16px,2.2vw,24px);box-shadow:var(--sh)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(140deg,var(--hdbg),color-mix(in srgb,var(--hdbg) 55%,#000))}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero .tag{display:inline-block;color:rgba(255,255,255,.9);background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:10px}
+.hero p{color:rgba(255,255,255,.86);margin:8px 0 0}
+.figs{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))}
+.fg{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;container-type:inline-size}
+.fg b{display:block;font-size:clamp(20px,13cqi,32px);font-weight:800;font-stretch:112%;line-height:1.05;white-space:nowrap}
+.fg span{display:block;font-size:13px;color:rgba(255,255,255,.88);margin-top:3px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.hd p{margin:4px 0 0}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px;margin:0 0 2px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);font-weight:700;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--hd);border-color:var(--hd);color:#fff}
+.seg button i{font-style:normal;font-size:12.5px;opacity:.8}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.empty{padding:18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center;font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;color:#fff;background:var(--c,var(--mut))}
+.pill.ghost{background:transparent;color:var(--mut);border:1.5px dashed var(--line)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:7px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mut);white-space:nowrap}
+.chip.y{color:var(--ok)}.chip.n{color:var(--bad)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 14px;background:var(--card);border-radius:14px;border:0;text-align:left;width:100%;cursor:pointer;color:inherit;position:relative}
+.row:focus-visible{outline:3px solid var(--hd);outline-offset:2px}
+.row .no{font-weight:800;font-stretch:115%;font-size:22px;min-width:1.7em;text-align:center;line-height:1}
+.row b{display:block;font-size:16px;line-height:1.25}.row small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.row .r{text-align:right}.row .r b{font-stretch:110%;font-weight:800;font-size:18px}
+.row.two{grid-template-columns:minmax(0,1fr) auto}
+.row .r.btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.row .ri{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.row .ri svg{width:20px;height:20px}
+@media(max-width:600px){.row{grid-template-columns:auto minmax(0,1fr)}.row .no,.row .ri{grid-row:span 2;align-self:start}.row .r{grid-column:2;text-align:left;margin-top:4px}.row.two{grid-template-columns:minmax(0,1fr)}.row.two .r{grid-column:1}.row .r.btns{justify-content:flex-start}}
+.row::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--c,transparent)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:13px;font-weight:700;color:var(--mut);text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0}
+.tbl td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:800}
+.scroll{overflow-x:auto}
+.neg{color:var(--bad);font-weight:800}
+.big{font-weight:800;font-stretch:112%}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--sf);padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;max-width:min(92vw,520px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.bad{background:var(--bad);color:#fff}
+@media(min-width:900px){.toast{bottom:28px}}
+</style>
+<div id="shell" hidden>
+<header class="appbar"><div class="logo" aria-hidden="true">ABC</div><div class="ttl"><b id="ab-t">ABC OS</b><span id="ab-s"></span></div><button class="sync" id="sync" data-a="refresh" title="Refresh">…</button><button class="ava" id="ava" data-a="me" aria-label="Your account"></button></header>
+<nav class="tabbar" id="tabs" aria-label="Sections"></nav>
+<main id="main"></main>
+</div>
+
+<style>
+/* ---------- ask anything ---------- */
+.askbar{display:flex;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:6px}
+.askbar input{flex:1;min-height:46px;border:0;border-radius:11px;padding:0 14px;background:var(--sf);color:var(--ink)}
+.askbar input:focus-visible{outline:3px solid rgba(255,255,255,.6)}
+.askbar .btn.pri{background:#fff;color:#0b3a78;border-color:#fff}
+.chat{display:grid;gap:12px}
+.bub{max-width:min(46em,88%);padding:12px 16px;border-radius:18px;line-height:1.5;overflow-wrap:anywhere}
+.bub.q{justify-self:end;background:var(--hd);color:#fff;border-bottom-right-radius:6px}
+.bub.a{justify-self:start;background:var(--sf);box-shadow:var(--sh);border-bottom-left-radius:6px}
+.bub.a p{margin:0 0 8px}.bub.a p:last-child{margin:0}.bub.a ul{margin:4px 0 8px;padding-left:20px}.bub.a li{margin:2px 0}
+.bub.err{background:color-mix(in srgb,var(--bad) 12%,var(--sf));color:var(--bad);box-shadow:none}
+.bub .when{display:block;font-size:12px;opacity:.7;margin-top:4px}
+.dots{display:inline-flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:dt 1s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.sugs{display:flex;flex-wrap:wrap;gap:8px}
+.sugs button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);font-weight:600;font-size:14.5px;cursor:pointer;text-align:left}
+.sugs button:focus-visible{outline:3px solid var(--hd);outline-offset:2px}
+.composer{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:8px;padding:8px;background:var(--sf);border-radius:18px;box-shadow:0 8px 28px rgba(16,24,40,.16)}
+.composer textarea{flex:1;min-height:48px;max-height:140px;resize:none;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sf);line-height:1.35}
+.composer textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--hd) 45%,transparent);border-color:var(--hd)}
+@media(min-width:900px){.composer{bottom:14px}}
+</style>
+<style>
+/* ---------- sheets ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgba(5,12,20,.55)}
+.sheet[hidden]{display:none}
+.pane{background:var(--sf);color:var(--ink);width:min(780px,100%);max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:20px 20px 0 0;border-top:8px solid var(--hd);padding:18px max(4vw,16px) calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:800px){.sheet{align-items:center}.pane{border-radius:20px;max-height:88dvh}}
+.ph{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}.ph .t{flex:1}.ph p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.x{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:var(--sf);border-radius:12px;cursor:pointer;font-size:22px;line-height:1}
+.pane h3{margin:20px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--ink)}
+.mfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:8px;margin:14px 0 4px}
+.mfig div{background:var(--card);border-radius:12px;padding:10px 12px}.mfig b{display:block;font-weight:800;font-stretch:112%;font-size:24px;line-height:1.05}.mfig span{color:var(--mut);font-size:13px}
+.track{position:relative;height:12px;border-radius:6px;background:var(--card);margin:18px 14px 8px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--hd)}
+.track b{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--sf);border:3px solid var(--hd);display:grid;place-items:center;color:var(--hd)}
+.track svg{width:16px;height:16px}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.ends b{display:block;color:var(--ink);font-size:15px}
+.sz{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.blk{border-radius:12px;padding:9px 10px 8px;min-height:80px;color:#3b2a10;background:repeating-linear-gradient(0deg,rgba(90,60,20,.10) 0 1px,transparent 1px 9px),linear-gradient(160deg,#ecd3a4,#d6ad6c);box-shadow:inset 0 -5px 0 rgba(80,50,10,.16)}
+.blk span{display:block;font-size:13px;font-weight:800}.blk b{display:block;font-size:28px;font-weight:800;font-stretch:115%;line-height:1.05}.blk small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.blk.tot{background:linear-gradient(160deg,#2b3846,#1b2530);color:#fff;box-shadow:none}
+.ln{display:grid;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ln .nm{font-weight:700;font-size:16px}.ln .pk{text-align:right;font-weight:800;font-stretch:112%;font-size:19px;white-space:nowrap}.ln .pk small{font-weight:500;font-size:13px;color:var(--mut)}
+.ln .dt{grid-column:1/-1;color:var(--mut);font-size:13.5px}
+.lens{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;margin-top:2px}.lens span{font-size:13px;padding:1px 8px;border-radius:6px;background:var(--card)}
+.ticks{display:grid;gap:6px}
+.tick{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:var(--card);border-radius:12px;cursor:pointer}
+.tick input{width:24px;height:24px;accent-color:var(--ok);margin:0}.tick b{font-size:15px}.tick small{color:var(--mut);font-size:13px}
+.tick.done{opacity:.7}.tick.done b{text-decoration:line-through}
+.form{display:grid;gap:12px}.form .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:12px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--card);border-radius:12px;cursor:pointer}
+.tg b{display:block;font-size:15px}.tg small{display:block;color:var(--mut);font-size:13px}
+.tg input{width:46px;height:26px;appearance:none;-webkit-appearance:none;background:var(--line);border-radius:13px;position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg input:checked{background:var(--ok)}.tg input:checked::after{left:23px}
+.tg input:focus-visible{outline:3px solid var(--hd);outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.feed{display:grid;gap:8px}.msg{padding:10px 14px;background:var(--card);border-radius:14px}.msg .w{font-size:13px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}.msg .w b{color:var(--ink)}.msg p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.sup{border-left:4px solid var(--warn)}
+.post{display:grid;gap:8px;margin-top:10px}
+.creds{background:var(--card);border-radius:14px;padding:14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.warnbox{background:color-mix(in srgb,var(--warn) 12%,var(--sf));border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;font-size:14px;margin-top:10px}
+.cov{height:10px;border-radius:5px;background:var(--card);overflow:hidden;margin-top:6px}.cov i{display:block;height:100%;border-radius:5px}
+</style>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<noscript><p style="padding:20px">ABC OS needs JavaScript switched on.</p></noscript>
+
+<script>
+{
+const CFG = {url: 'https://icwpvznxhivqwczgifyt.supabase.co', key: 'sb_publishable_hPAIaDIVoGq3ep_XAYLK9w_TAGv8AxT', domain: 'team.abcos.uk'};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nf = (v, d = 0) => Number(v || 0).toLocaleString('en-GB', {minimumFractionDigits: d, maximumFractionDigits: d});
+const gbp = (v, d = 2) => (Number(v) < 0 ? '−' : '') + '£' + Math.abs(Number(v || 0)).toLocaleString('en-GB', {minimumFractionDigits: d, maximumFractionDigits: d});
+const day = (s) => { if (!s) return null; const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); };
+const tdy = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const diff = (a, b) => Math.round((b - a) / 864e5);
+const fd = (s) => s ? day(s).toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}) : '–';
+const fds = (s) => s ? day(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) : '–';
+const ft = (s) => { if (!s) return ''; const d = new Date(s), n = new Date(); const same = d.toDateString() === n.toDateString(); return same ? 'Today ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}) + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
+const sum = (a, f = (x) => x) => a.reduce((s, x) => s + (Number(f(x)) || 0), 0);
+const HOL = {'2026-12-25': 'Christmas Day', '2026-12-26': 'Boxing Day', '2026-12-28': 'Boxing Day bank holiday', '2027-01-01': 'New Year’s Day'};
+const SIZES = ['3ft', '3ft3', '3ft6', '4ft', '4ft6', '5ft', '6ft'];
+const ROLES = {owner: 'Owner', boss: 'Director', manager: 'Warehouse manager', stock: 'Stock in-charge', production: 'Ottoman production', timber: 'Timber yard', driver: 'Driver', viewer: 'View only', supplier: 'Supplier'};
+const PRESET = {boss: [1, 1, 1, 1, 1], manager: [1, 1, 1, 0, 1], stock: [1, 1, 1, 0, 1], production: [1, 0, 1, 0, 1], timber: [0, 1, 0, 0, 1], driver: [0, 0, 1, 0, 1], viewer: [1, 1, 0, 0, 0], supplier: [0, 0, 0, 0, 0]};
+const OST = {not_booked: ['Not shipped', '#5d6b7a'], in_production: ['In production', '#8a6a3a'], loading: ['Loading', '#b4531a'], at_sea: ['At sea', '#0b5cc0'], at_port: ['At UK port', '#e8402a'], delivered: ['Delivered', '#0f7b4d']};
+const REASONS = {receipt: 'Received', sale: 'Sold', damage: 'Damaged', count_adjust: 'Count fix', count_up: 'Count: more than shown', count_down: 'Count: fewer than shown'};
+const IC = {
+  home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+  ottomans: '<rect x="3" y="9" width="18" height="10" rx="1.5"/><path d="M3 13h18M7 9V6h10v3"/>',
+  timber: '<path d="M3 17h18M3 12h18M3 7h18"/><circle cx="6" cy="17" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="7" r="1.4"/>',
+  team: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><path d="M16 4.6a3 3 0 0 1 0 6M18 14.8c1.6.8 2.6 2.6 3 5.2"/>',
+  admin: '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  ask: '<path d="M20 12.5a7.5 7.5 0 0 1-11.1 6.6L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="M12.5 8.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="currentColor" stroke="none"/>'};
+const TRUCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 4.5A1.5 1.5 0 0 1 2.5 3h6A1.5 1.5 0 0 1 10 4.5V5h2.1a1.5 1.5 0 0 1 1.2.6l1.4 1.9c.2.3.3.6.3.9v2.1a1.5 1.5 0 0 1-1.5 1.5h-.1a2 2 0 0 1-3.8 0H6.4a2 2 0 0 1-3.8 0h-.1A1.5 1.5 0 0 1 1 10.5zm9 2V9h3.6V8.4L12.3 6.6a.5.5 0 0 0-.4-.1zM4.5 12.2a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4zm7.6 0a.7.7 0 1 0 0-1.4.7.7 0 0 0 0 1.4z"/></svg>';
+
+/* ---------------- session and server ---------------- */
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} }};
+let S = store.get('abcos.session');
+let D = null, VIEW = {tab: 'home', ot: 'loads', tb: 'incoming', team: 'tasks', tf: 'mine', of: 'all'}, SHEET = null, deferredInstall = null, lastOk = 0;
+const authMsg = (j, st) => { const m = (j && (j.msg || j.error_description || j.message || j.error)) || ''; if (/invalid login|invalid_grant|credentials/i.test(m)) return 'Wrong username or password.'; if (/banned/i.test(m)) return 'This login is switched off. Ask Ahmed.'; return m || ('Something went wrong (' + st + ').'); };
+async function authCall(path, body, method = 'POST', bearer) {
+  const h = {apikey: CFG.key, 'Content-Type': 'application/json'}; if (bearer) h.Authorization = 'Bearer ' + bearer;
+  const r = await fetch(CFG.url + '/auth/v1/' + path, {method, headers: h, body: body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(authMsg(j, r.status));
+  return j;
+}
+const keep = (j) => { S = {at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000}; store.set('abcos.session', S); };
+const toEmail = (u) => u.trim().toLowerCase() + '@' + CFG.domain;
+async function signIn(u, p) { keep(await authCall('token?grant_type=password', {email: toEmail(u), password: p})); }
+let refreshing = null;
+async function token() {
+  if (!S) throw Object.assign(new Error('Signed out'), {auth: true});
+  if (Date.now() > S.exp - 90e3) {
+    refreshing = refreshing || authCall('token?grant_type=refresh_token', {refresh_token: S.rt}).then(keep).finally(() => { refreshing = null; });
+    try { await refreshing; } catch (e) { if (/fetch|network/i.test(e.message)) throw e; dropSession(); throw Object.assign(new Error('Please sign in again.'), {auth: true}); }
+  }
+  return S.at;
+}
+async function rpc(fn, args, anon) {
+  const h = {apikey: CFG.key, 'Content-Type': 'application/json'};
+  if (!anon) h.Authorization = 'Bearer ' + await token();
+  const r = await fetch(CFG.url + '/rest/v1/rpc/' + fn, {method: 'POST', headers: h, body: JSON.stringify(args || {})});
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) {
+    const m = (j && (j.message || j.hint)) || ('Error ' + r.status);
+    if (r.status === 401 || /not active/i.test(m)) { dropSession(); throw Object.assign(new Error(/not active/i.test(m) ? m : 'Please sign in again.'), {auth: true}); }
+    throw new Error(m);
+  }
+  return j;
+}
+function dropSession() { S = null; D = null; CHAT = null; store.del('abcos.session'); }
+
+/* ---------------- tiny ui helpers ---------------- */
+let toastT = null;
+function toast(m, bad) { const t = $('toast'); t.textContent = m; t.className = 'toast' + (bad ? ' bad' : ''); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, bad ? 5200 : 2600); }
+async function act(btn, fn, okMsg) {
+  if (btn) btn.disabled = true;
+  try { await fn(); if (okMsg) toast(okMsg); await load(true); return true; }
+  catch (e) { if (e.auth) { showGate(e.message); return false; } toast(/fetch/i.test(e.message) ? 'No connection. Nothing was saved; try again.' : (e.message || 'That didn’t work.'), true); return false; }
+  finally { if (btn) btn.disabled = false; }
+}
+const pill = (t, c, ghost) => `<span class="pill${ghost ? ' ghost' : ''}" style="--c:${c}">${esc(t)}</span>`;
+const seg = (key, opts) => `<div class="seg" role="group">${opts.map(([v, t, n]) => `<button type="button" data-a="seg" data-k="${key}" data-v="${v}" aria-pressed="${VIEW[key] === v}">${esc(t)}${n != null ? ` <i>${n}</i>` : ''}</button>`).join('')}</div>`;
+const tog = (id, title, note, on) => `<label class="tg"><span><b>${esc(title)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span><input type="checkbox" id="${id}"${on ? ' checked' : ''}></label>`;
+const fig = (v, l) => `<div class="fg"><b>${v}</b><span>${esc(l)}</span></div>`;
+const me = () => (D && D.me) || {};
+
+/* ---------------- sign in / setup ---------------- */
+function showGate(msg) {
+  $('shell').hidden = true; $('gate').hidden = false; $('sheet').hidden = true;
+  $('f-setup').hidden = true; $('f-login').hidden = false; $('li-err').textContent = msg || '';
+  rpc('abc_setup_open', {}, true).then((open) => { $('li-setup').hidden = !open; }).catch(() => {});
+  setTimeout(() => $('li-u').focus(), 50);
+}
+$('f-login').addEventListener('submit', async (e) => {
+  e.preventDefault(); const u = $('li-u').value, p = $('li-p').value, b = $('li-go');
+  if (!u.trim() || !p) { $('li-err').textContent = 'Enter your username and password.'; return; }
+  b.disabled = true; $('li-err').textContent = '';
+  try { await signIn(u, p); $('li-p').value = ''; await start(); }
+  catch (er) { $('li-err').textContent = /fetch/i.test(er.message) ? 'No connection. Check your signal and try again.' : er.message; }
+  finally { b.disabled = false; }
+});
+$('f-setup').addEventListener('submit', async (e) => {
+  e.preventDefault(); const c = $('su-c').value, n = $('su-n').value, u = $('su-u').value.trim().toLowerCase(), p = $('su-p').value, er = $('su-err');
+  if (!c || !n || !u || p.length < 8) { er.textContent = 'Fill in every box. The password needs 8 or more characters.'; return; }
+  try {
+    const r = await rpc('abc_claim_owner', {p_code: c, p_username: u, p_name: n, p_password: p}, true);
+    if (r === 'wrong') { er.textContent = 'That setup code is wrong.'; return; }
+    if (r === 'locked') { er.textContent = 'Too many wrong codes. Setup is locked; ask Claude to reset it.'; return; }
+    if (r !== 'ok') { er.textContent = 'Setup is already done. Sign in instead.'; return; }
+    await signIn(u, p); await start(); toast('You’re the owner. Add your team under Admin.');
+  } catch (x) { er.textContent = x.message; }
+});
+
+/* ---------------- loading ---------------- */
+async function load(quiet) {
+  try {
+    D = await rpc('abc_data'); lastOk = Date.now(); syncChip();
+    const a = document.activeElement, typing = a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && $('main').contains(a);
+    if (!quiet || !typing) render();
+  } catch (e) {
+    syncChip(true);
+    if (e.auth) showGate(e.message); else if (!quiet) toast(/fetch/i.test(e.message) ? 'No connection. Showing what was last loaded.' : e.message, true);
+  }
+}
+const paneBusy = () => { const p = $('pane'), a = document.activeElement; return (a && p.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || [...p.querySelectorAll('textarea')].some((t) => t.value.trim()); };
+function syncChip(off) { const c = $('sync'); if (off) { c.textContent = 'Offline'; c.className = 'sync off'; return; } c.className = 'sync'; c.textContent = 'Updated ' + new Date(lastOk).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); }
+async function start() {
+  $('gate').hidden = true; $('shell').hidden = false; $('main').innerHTML = '<div class="card"><p class="mut" style="margin:0">Loading…</p></div>';
+  await load(); if (!D) return;
+  const h = location.hash.slice(1); if (tabs().some((t) => t[0] === h)) VIEW.tab = h;
+  render();
+}
+
+/* ---------------- shell ---------------- */
+function tabs() {
+  const m = me(), t = [['home', 'Home'], ['ask', 'Ask']];
+  if (m.ot) t.push(['ottomans', 'Ottomans']);
+  if (m.tb) t.push(['timber', 'Timber']);
+  if (m.in) t.push(['team', 'Team']);
+  if (m.role === 'owner') t.push(['admin', 'Admin']);
+  return t;
+}
+function render() {
+  if (!D) return;
+  const m = me(), T = tabs();
+  if (!T.some((t) => t[0] === VIEW.tab)) VIEW.tab = 'home';
+  document.body.dataset.sec = VIEW.tab;
+  $('ab-t').textContent = {home: 'ABC OS', ask: 'Ask anything', ottomans: 'Ottomans', timber: 'Timber', team: 'Team', admin: 'Admin'}[VIEW.tab];
+  $('ab-s').textContent = m.name + ' · ' + (m.role === 'supplier' ? m.supplier : ROLES[m.role] || m.role);
+  $('ava').textContent = (m.name || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const myOpen = (D.mytasks || []).length;
+  $('tabs').innerHTML = T.map(([k, l]) => `<a href="#${k}" data-tab="${k}" aria-current="${VIEW.tab === k ? 'page' : 'false'}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg></span><span>${l}</span>${k === 'home' && myOpen ? `<span class="dot">${myOpen}</span>` : ''}</a>`).join('');
+  $('main').innerHTML = ({home: vHome, ask: vAsk, ottomans: vOttomans, timber: vTimber, team: vTeam, admin: vAdmin}[VIEW.tab])();
+  if (VIEW.tab === 'ask') { const c = $('chat-end'); if (c) c.scrollIntoView({block: 'end'}); }
+  if (SHEET && SHEET.live && !paneBusy()) drawSheet();
+}
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (D && tabs().some((t) => t[0] === h) && h !== VIEW.tab) { VIEW.tab = h; render(); scrollTo(0, 0); } });
+
+/* ---------------- shared data views ---------------- */
+const otLoads = () => (D.ottomans && D.ottomans.loads) || [];
+const tbLoads = () => (D.timber && D.timber.loads) || [];
+const packsOf = (id) => ((D.timber && D.timber.packs) || []).filter((p) => p.load === id);
+const beds = (l) => ({e: sum(l.lines.filter((x) => x.lift === 'end'), (x) => x.ordered), s: sum(l.lines.filter((x) => x.lift === 'side'), (x) => x.ordered), r: sum(l.lines, (x) => x.received)});
+function tState(t) {
+  if (t.status === 'arrived') return {k: 'ar', s: 4, t: 'Arrived ' + fd(t.arrived), c: 'var(--ok)'};
+  if (t.status === 'booked') return {k: 'bk', s: 0, t: 'Booked · loads about ' + fds(t.loaded), c: '#7c8896'};
+  const ld = day(t.loaded), n = tdy();
+  if (ld && diff(n, ld) >= 0) return {k: 'ld', s: 1, t: 'Loading in ' + (t.supplier === 'RiaLine' ? 'Latvia' : 'the mill') + ' ' + (diff(n, ld) ? fds(t.loaded) : 'today'), c: '#8a6a3a'};
+  if (!t.eta) return {k: 'rd', s: 2, t: 'Shipped ' + fds(t.loaded) + ' · arrival not confirmed', c: '#e8402a'};
+  const d = diff(n, day(t.eta));
+  if (d < 0) return {k: 'late', s: 3, t: 'Due ' + fds(t.eta) + ' · not checked in', c: '#b4531a'};
+  if (d === 0) return {k: 'due', s: 3, t: 'Due today', c: '#b4531a'};
+  return {k: 'rd', s: 2, t: 'On the road · due ' + fd(t.eta), c: '#e8402a'};
+}
+const tName = (t) => t.ref ? t.supplier + ' ' + t.ref : t.supplier + ' · booked load ' + (t.seq || '');
+const tTotals = (t) => { const p = packsOf(t.id); return p.length ? {p: p.length, m: sum(p, (x) => x.m3), pcs: sum(p, (x) => x.pcs), ok: p.filter((x) => x.ok).length} : {p: t.packs_est || 0, m: Number(t.m3_est || 0), pcs: 0, ok: 0, est: true}; };
+const notesFor = (ref) => (D.notes || []).filter((n) => n.ref === ref);
+function feed(list, empty) {
+  if (!list.length) return `<div class="empty">${esc(empty || 'No updates yet.')}</div>`;
+  return `<div class="feed">${list.map((n) => `<div class="msg${n.by_role === 'supplier' ? ' sup' : ''}"><div class="w"><b>${esc(n.by || 'System')}</b><span>${esc(ft(n.at))}</span>${n.to_supplier && n.by_role !== 'supplier' ? '<span class="chip">Supplier can see this</span>' : ''}${n.ref ? `<span class="chip">${esc(refLabel(n.ref))}</span>` : ''}</div><p>${esc(n.body)}</p></div>`).join('')}</div>`;
+}
+function refLabel(ref) {
+  const [k, id] = String(ref).split(':');
+  if (k === 'ot') { const l = otLoads().find((x) => String(x.id) === id); return l ? 'Ottoman load ' + l.no : 'Ottoman load'; }
+  if (k === 'tl') { const t = tbLoads().find((x) => String(x.id) === id); return t ? tName(t) : 'Timber load'; }
+  return ref;
+}
+const postBox = (sec, ref, supOpt) => `<form class="post" data-f="note" data-sec="${sec}" data-ref="${esc(ref || '')}"><label class="fld">Add an update<textarea name="b" maxlength="2000" placeholder="${me().role === 'supplier' ? 'e.g. Loaded today, packing list attached by email' : 'e.g. Offloaded, 2 packs damaged'}"></textarea></label>${supOpt ? tog('to-sup', 'Also show this to the supplier', 'Only you and the director can do this', false) : ''}<button class="btn pri">Post update</button></form>`;
+
+/* ---------------- home ---------------- */
+function vHome() {
+  const m = me(), n = tdy(), F = [], items = [];
+  const h = new Date().getHours(), hi = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  if (m.tb) {
+    const open = tbLoads().filter((t) => t.status !== 'arrived');
+    const wk = open.filter((t) => t.eta && diff(n, day(t.eta)) <= 7);
+    const late = open.filter((t) => t.status === 'loaded' && t.eta && diff(n, day(t.eta)) < 0);
+    F.push(fig(wk.length, 'timber loads due in 7 days'));
+    const road = open.filter((t) => t.status === 'loaded'); F.push(fig(nf(sum(road, (t) => tTotals(t).m)), 'm³ of timber on the way'));
+    if (late.length && m.role !== 'supplier') F.push(fig(late.length, 'timber loads due, not checked in'));
+    open.filter((t) => t.status !== 'booked' || (t.eta && diff(n, day(t.eta)) <= 10)).forEach((t) => items.push({d: t.eta || t.loaded, k: 'tl', id: t.id, t: tName(t), s: tState(t), sub: (() => { const x = tTotals(t); return x.p ? `${x.p} packs · ${nf(x.m, 1)} m³` : 'Packing list on loading day'; })()}));
+  }
+  if (m.ot) {
+    const L = otLoads(), sea = L.filter((l) => ['at_sea', 'at_port', 'loading'].includes(l.status));
+    F.push(fig(nf(sum(sea, (l) => beds(l).e + beds(l).s)), 'ottoman beds at sea'));
+    if (D.ottomans.stock) F.push(fig(nf(sum(D.ottomans.stock, (s) => s.qty)), 'ottoman kits in stock'));
+    if (D.ottomans.money) F.push(fig(gbp(D.ottomans.money.value - D.ottomans.money.paid, 0), 'still to pay AQ'));
+    L.filter((l) => l.status !== 'delivered' && l.status !== 'not_booked').forEach((l) => items.push({d: l.eta, k: 'ot', id: l.id, t: 'Ottoman load ' + l.no + ' · ' + l.order, s: {t: l.eta_text || OST[l.status][0], c: OST[l.status][1]}, sub: nf(beds(l).e + beds(l).s) + ' beds'}));
+    if (m.role === 'supplier') L.filter((l) => l.status === 'not_booked').forEach((l) => items.push({d: null, k: 'ot', id: l.id, t: 'Ottoman load ' + l.no + ' · ' + l.order, s: {t: l.loaded || 'To ship', c: OST.not_booked[1]}, sub: nf(beds(l).e + beds(l).s) + ' beds'}));
+  }
+  const mt = D.mytasks || [];
+  if (m.role !== 'supplier') F.push(fig(mt.length, mt.length === 1 ? 'task for you' : 'tasks for you'));
+  items.sort((a, b) => (a.d || '9999').localeCompare(b.d || '9999'));
+  const sub = m.role === 'supplier' ? `Your loads with All Bedding Components. Post an update on any load and Ahmed sees it straight away.` : `Here’s what’s coming in and what needs doing.`;
+  return `<section class="card hero"><span class="tag">${esc(n.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}))}</span><h1>${hi}, ${esc((m.name || '').split(' ')[0])}</h1><p>${sub}</p><form class="askbar" data-f="ask" style="margin-top:16px"><input name="q" maxlength="1000" placeholder="Ask anything… e.g. what’s arriving this week?" aria-label="Ask anything" autocomplete="off"><button class="btn pri" aria-label="Ask">Ask</button></form><div class="figs">${F.join('')}</div></section>
+  <div class="grid2">
+  <section class="card"><div class="hd"><div><h2>Coming in</h2><p class="mut sm">Soonest first. Tap one for the detail.</p></div></div>
+  ${items.length ? `<div class="rows">${items.slice(0, 14).map((i) => `<button class="row" data-a="open" data-k="${i.k}" data-id="${i.id}" style="--c:${i.s.c}"><span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[i.k === 'ot' ? 'ottomans' : 'timber']}</svg></span><span><b>${esc(i.t)}</b><small>${esc(i.sub)}</small></span><span class="r">${pill(i.s.t, i.s.c)}</span></button>`).join('')}</div>` : '<div class="empty">Nothing on the way.</div>'}
+  </section>
+  ${m.role !== 'supplier' ? `<section class="card"><div class="hd"><div><h2>Your tasks</h2><p class="mut sm">${mt.length ? 'Tap Done when it’s finished.' : 'Nothing set for you right now.'}</p></div></div>${taskList(mt, true)}</section>` : ''}
+  <section class="card"><div class="hd"><div><h2>Latest updates</h2></div>${m.in ? '<button class="btn sm" data-a="go" data-tab="team" data-k="team" data-v="updates">All updates</button>' : ''}</div>${feed((D.notes || []).slice(0, 6), m.role === 'supplier' ? 'No updates yet. Post one on any of your loads.' : 'No updates yet.')}</section>
+  </div>`;
+}
+
+/* ---------------- ask anything ---------------- */
+let CHAT = null, ASKING = false;
+const chatInit = () => { if (CHAT) return; CHAT = (D.asks || []).map((x) => ({q: x.q, a: x.a, at: x.at})); };
+function md(t) {
+  const blocks = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/);
+  return blocks.map((b) => { const ls = b.split('\n'); if (ls.every((l) => /^\s*([-•*]|\d+[.)])\s+/.test(l))) return '<ul>' + ls.map((l) => '<li>' + l.replace(/^\s*([-•*]|\d+[.)])\s+/, '') + '</li>').join('') + '</ul>';
+    return '<p>' + ls.map((l) => /^\s*[-•*]\s+/.test(l) ? '• ' + l.replace(/^\s*[-•*]\s+/, '') : l).join('<br>') + '</p>'; }).join('');
+}
+function suggestions() {
+  const m = me();
+  if (m.role === 'supplier') return m.supplier === 'AQ' ? ['Which documents is All Bedding still waiting for?', 'What is our account balance?', 'When is the next container due at port?', 'How many beds are on ABC0004?'] : ['Which of our loads haven’t arrived yet?', 'What was on load 35428?', 'Which loads are due this week?'];
+  const s = [];
+  if (m.tb) s.push('Which lorries are due this week?', 'How many 16×75 packs are on the way?');
+  if (m.tb && m.ed) s.push('Which timber lines are running low?');
+  if (m.ot) s.push('When is the next ottoman container due?', 'How many 4ft6 end-lift kits are in stock?');
+  if (m.mo && m.ot) s.push('What do we still owe AQ, and what’s next to pay?');
+  if (m.in) s.push(m.boss ? 'What tasks are open and not assigned?' : 'What are my tasks?');
+  if (m.role === 'owner') s.push('Who hasn’t signed in yet?');
+  return s.slice(0, 6);
+}
+function vAsk() {
+  chatInit();
+  const items = CHAT.map((c) => `<div class="bub q">${esc(c.q)}</div>` + (c.a != null ? `<div class="bub a">${md(c.a)}<span class="when">${esc(ft(c.at))}</span></div>` : c.err ? `<div class="bub a err">${esc(c.err)}</div>` : `<div class="bub a" aria-live="polite"><span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span></div>`)).join('');
+  return `<section class="card hero"><span class="tag">Answers from live data · only what you’re allowed to see</span><h1>Ask anything</h1><p>Loads, packs, stock, containers, tasks${me().mo ? ', money' : ''}. Type it the way you’d say it, in English or Urdu.</p></section>
+  ${CHAT.length ? '' : `<section class="card"><h3 style="margin-bottom:10px">Try one of these</h3><div class="sugs">${suggestions().map((q) => `<button type="button" data-a="ask-s" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></section>`}
+  <div class="chat" aria-live="polite">${items}</div>
+  <form class="composer" data-f="ask" id="chat-end"><textarea name="q" rows="1" maxlength="1000" placeholder="Ask anything…" aria-label="Your question"></textarea><button class="btn pri"${ASKING ? ' disabled' : ''}>Send</button></form>`;
+}
+async function ask(q) {
+  q = String(q || '').trim(); if (!q || ASKING) return;
+  chatInit(); VIEW.tab = 'ask'; history.replaceState(null, '', '#ask');
+  const item = {q, at: new Date().toISOString()}; CHAT.push(item); ASKING = true; render();
+  try {
+    const hist = CHAT.filter((c) => c !== item && c.a != null).slice(-6).map((c) => ({q: c.q, a: c.a}));
+    const r = await fetch(CFG.url + '/functions/v1/ask', {method: 'POST', headers: {apikey: CFG.key, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json'}, body: JSON.stringify({question: q, history: hist})});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { dropSession(); showGate(j.error || 'Please sign in again.'); return; }
+    if (!r.ok) throw new Error(j.error || 'No answer right now. Try again.');
+    item.a = j.answer; item.at = new Date().toISOString();
+  } catch (e) { item.err = /fetch/i.test(e.message) ? 'No connection. Try again when you have signal.' : e.message; }
+  finally { ASKING = false; if (VIEW.tab === 'ask') render(); }
+}
+
+/* ---------------- ottomans ---------------- */
+function vOttomans() {
+  const m = me(), O = D.ottomans || {}, L = O.loads || [];
+  const subs = [['loads', 'Loads', L.length]]; if (O.stock) subs.push(['stock', 'Stock']); if (O.money) subs.push(['money', 'Money']); if (O.account) subs.push(['account', 'Our account']);
+  if (!subs.some((s) => s[0] === VIEW.ot)) VIEW.ot = 'loads';
+  const allBeds = sum(L, (l) => beds(l).e + beds(l).s), sea = L.filter((l) => ['at_sea', 'at_port', 'loading'].includes(l.status));
+  const F = [fig(L.length, m.role === 'supplier' ? 'containers on the order' : 'containers'), fig(nf(allBeds), 'beds'), fig(sea.length, 'at sea'), fig(L.filter((l) => l.status === 'delivered').length, 'delivered')];
+  if (O.stock) F.push(fig(nf(sum(O.stock, (s) => s.qty)), 'kits in stock'));
+  let body = '';
+  if (VIEW.ot === 'loads') {
+    const st = [...new Set(L.map((l) => l.status))];
+    const order = ['at_port', 'at_sea', 'loading', 'in_production', 'not_booked', 'delivered'];
+    const fl = [['all', 'All', L.length], ...order.filter((s) => st.includes(s)).map((s) => [s, OST[s][0], L.filter((l) => l.status === s).length])];
+    if (!fl.some((f) => f[0] === VIEW.of)) VIEW.of = 'all';
+    const show = L.filter((l) => VIEW.of === 'all' || l.status === VIEW.of);
+    body = `<section class="card"><div class="hd"><div><h2>Containers</h2><p class="mut sm">Tap a container for its sizes${m.ed ? ' and to count it in when it lands' : ''}.</p></div></div>${seg('of', fl)}<div class="rows" style="margin-top:10px">${show.map((l) => { const b = beds(l); const dk = l.docs || []; return `<button class="row" data-a="open" data-k="ot" data-id="${l.id}" style="--c:${OST[l.status][1]}"><span class="no">${l.no}</span><span><b>${esc(l.order)} · ${nf(b.e + b.s)} beds</b><small>${esc(l.eta_text || l.loaded || '')}</small><small>${b.s ? `End ${nf(b.e)} · Side ${nf(b.s)}` : 'End lift only'}${b.r ? ` · counted in ${nf(b.r)}` : ''}</small><small style="margin-top:4px">${docChips(dk)}</small></span><span class="r">${pill(OST[l.status][0], OST[l.status][1])}</span></button>`; }).join('')}</div></section>`;
+  } else if (VIEW.ot === 'stock') {
+    const g = (s, lf) => sum(O.stock.filter((x) => x.size === s && x.lift === lf), (x) => x.qty);
+    body = `<div class="grid2"><section class="card"><div class="hd"><div><h2>Kits in stock</h2><p class="mut sm">Counted in, less sold and damaged. A minus means more went out than was logged in.</p></div></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Size</th><th class="n">End lift</th><th class="n">Side lift</th><th class="n">Total</th></tr></thead><tbody>${SIZES.map((s) => { const e = g(s, 'end'), sd = g(s, 'side'); return `<tr><td class="big">${s}</td><td class="n${e < 0 ? ' neg' : ''}">${nf(e)}</td><td class="n${sd < 0 ? ' neg' : ''}">${nf(sd)}</td><td class="n big">${nf(e + sd)}</td></tr>`; }).join('')}<tr class="tot"><td>All</td><td class="n">${nf(sum(O.stock.filter((x) => x.lift === 'end'), (x) => x.qty))}</td><td class="n">${nf(sum(O.stock.filter((x) => x.lift === 'side'), (x) => x.qty))}</td><td class="n">${nf(sum(O.stock, (x) => x.qty))}</td></tr></tbody></table></div>
+    ${m.ed ? `<h3 style="margin:22px 0 10px">Log stock in or out</h3><form class="form" data-f="move"><div class="two"><label class="fld">Size<select name="size">${SIZES.map((s) => `<option>${s}</option>`).join('')}</select></label><label class="fld">Lift<select name="lift"><option value="end">End lift</option><option value="side">Side lift</option></select></label></div><div class="two"><label class="fld">What happened<select name="reason"><option value="sale">Sold / sent out</option><option value="receipt">Received in</option><option value="damage">Damaged</option><option value="count_up">Count: more than shown</option><option value="count_down">Count: fewer than shown</option></select></label><label class="fld">How many kits<input name="qty" type="number" inputmode="numeric" min="1" max="5000" required></label></div><label class="fld">Customer or note (optional)<input name="ref" maxlength="80" placeholder="e.g. Sonno, invoice 10432"></label><button class="btn pri">Save</button></form>` : ''}
+    </section><section class="card"><div class="hd"><div><h2>Recent stock moves</h2></div></div>${(O.moves || []).length ? `<div class="scroll"><table class="tbl"><thead><tr><th>When</th><th>Size</th><th class="n">Kits</th><th>Why</th></tr></thead><tbody>${O.moves.map((x) => `<tr><td>${esc(ft(x.at))}<div class="xs mut">${esc(x.by || '')}</div></td><td>${esc(x.size)} ${x.lift === 'side' ? 'side' : 'end'}</td><td class="n big${x.qty < 0 ? ' neg' : ''}">${x.qty > 0 ? '+' : ''}${nf(x.qty)}</td><td>${esc(REASONS[x.reason] || x.reason)}${x.ref ? `<div class="xs mut">${esc(x.ref)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nothing logged yet. Count Load 1 in to start the stock.</div>'}</section></div>`;
+  } else if (VIEW.ot === 'money') {
+    const M = O.money, left = M.value - M.paid;
+    body = `<section class="card"><div class="hd"><div><h2>AQ order: ${gbp(M.paid)} paid, ${gbp(left)} to go</h2><p class="mut sm">Invoiced loads at their invoice; the rest at the agreed prices.</p></div></div>
+    <div class="mfig"><div><b>${gbp(M.value, 0)}</b><span>order value</span></div><div><b>${gbp(M.invoiced, 0)}</b><span>invoiced so far</span></div><div><b>${gbp(M.paid, 0)}</b><span>paid</span></div><div><b>${gbp(left, 0)}</b><span>still to pay</span></div></div>
+    <div class="scroll"><table class="tbl" style="margin-top:12px"><thead><tr><th>Load</th><th class="n">Value</th><th>Basis</th><th class="n">Paid</th><th class="n">Balance</th></tr></thead><tbody>${M.loads.map((x) => `<tr><td class="big">${x.no} <span class="mut xs">${esc(x.order)}</span></td><td class="n">${gbp(x.value)}</td><td>${x.invoiced ? 'Invoice' : 'Estimate'}</td><td class="n">${x.paid ? gbp(x.paid) : '–'}</td><td class="n${x.value - x.paid < 0 ? ' neg' : ''}">${gbp(x.value - x.paid)}</td></tr>`).join('')}<tr class="tot"><td>All</td><td class="n">${gbp(M.value)}</td><td></td><td class="n">${gbp(M.paid)}</td><td class="n">${gbp(left)}</td></tr></tbody></table></div>
+    <h3 style="margin:22px 0 8px">Payments to AQ</h3><div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th class="n">Amount</th><th>Against</th><th>Note</th></tr></thead><tbody>${M.payments.map((p) => `<tr><td>${fds(p.date)}</td><td class="n big">${gbp(p.amount)}</td><td>${esc(p.to || '')}</td><td class="sm">${esc(p.note || p.method || '')}</td></tr>`).join('')}</tbody></table></div></section>`;
+  } else {
+    const A = O.account, ti = sum(A.invoices, (x) => x.amount), tp = sum(A.payments, (x) => x.amount);
+    body = `<section class="card"><div class="hd"><div><h2>Account with All Bedding</h2><p class="mut sm">Final invoices received and payments made.</p></div></div><div class="mfig"><div><b>${gbp(ti, 0)}</b><span>invoiced</span></div><div><b>${gbp(tp, 0)}</b><span>paid</span></div><div><b>${gbp(ti - tp, 0)}</b><span>balance</span></div></div>
+    <div class="grid2" style="margin-top:12px"><div class="scroll"><table class="tbl"><thead><tr><th>Invoice</th><th>Date</th><th class="n">Amount</th></tr></thead><tbody>${A.invoices.map((i) => `<tr><td class="big">${esc(i.no)}</td><td>${fds(i.date)}</td><td class="n">${gbp(i.amount)}</td></tr>`).join('')}</tbody></table></div><div class="scroll"><table class="tbl"><thead><tr><th>Paid</th><th>Against</th><th class="n">Amount</th></tr></thead><tbody>${A.payments.map((p) => `<tr><td>${fds(p.date)}</td><td>${esc(p.to || '')}</td><td class="n">${gbp(p.amount)}</td></tr>`).join('')}</tbody></table></div></div></section>`;
+  }
+  return `<section class="card hero"><span class="tag">${m.role === 'supplier' ? 'AQ Global Trading · order with All Bedding' : 'Ottoman kits · AQ Global, China'}</span><h1>${m.role === 'supplier' ? 'Your containers for All Bedding' : 'Ottomans: what’s coming, what’s here'}</h1><div class="figs">${F.join('')}</div></section>${seg('ot', subs)}${body}`;
+}
+const DOCN = {packing_list: 'Packing list', invoice: 'Invoice', bill_of_lading: 'B/L'};
+function docChips(dk) { const kinds = me().mo || me().role === 'supplier' ? ['packing_list', 'invoice', 'bill_of_lading'] : ['packing_list', 'bill_of_lading']; return kinds.map((k) => `<span class="chip ${dk.includes(k) ? 'y' : 'n'}">${dk.includes(k) ? '✓' : '✗'} ${DOCN[k]}</span>`).join(' '); }
+
+function sheetOt(id, counting) {
+  const l = otLoads().find((x) => x.id === id); if (!l) return '<p>Not found.</p>';
+  const m = me(), b = beds(l);
+  const sizes = SIZES.filter((s) => l.lines.some((x) => x.size === s));
+  const q = (s, lf, f = 'ordered') => (l.lines.find((x) => x.size === s && x.lift === lf) || {})[f];
+  let h = `<div class="ph" style="--hd:${OST[l.status][1]}"><div class="t"><h2 id="sh-t">Ottoman load ${l.no} · ${esc(l.order)}</h2><p>${esc(l.eta_text || '')}${l.container ? ' · container ' + esc(l.container) : ''}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>${pill(OST[l.status][0], OST[l.status][1])} ${docChips(l.docs || [])}`;
+  if (counting) {
+    h += `<h3>Count it in</h3><p class="mut sm" style="margin:0 0 10px">Enter the kits you counted for each size. Stock goes up by the difference, and the load is marked delivered.</p><form class="form" data-f="receive" data-id="${l.id}"><div class="scroll"><table class="tbl"><thead><tr><th>Size</th><th class="n">On packing list</th><th class="n">Counted</th></tr></thead><tbody>${l.lines.map((x) => `<tr><td class="big">${x.size} ${x.lift === 'side' ? 'side' : 'end'}</td><td class="n">${nf(x.ordered)}</td><td class="n"><input aria-label="${x.size} ${x.lift} counted" name="${x.lift}|${x.size}" type="number" inputmode="numeric" min="0" max="5000" value="${x.received ?? ''}" style="width:6em;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--sf);text-align:right"></td></tr>`).join('')}</tbody></table></div><div class="acts"><button class="btn pri">Save count</button><button type="button" class="btn" data-a="open" data-k="ot" data-id="${l.id}">Cancel</button></div></form>`;
+    return h;
+  }
+  h += `<div class="mfig"><div><b>${nf(b.e + b.s)}</b><span>beds</span></div><div><b>${nf(b.e)}</b><span>end lift</span></div><div><b>${nf(b.s)}</b><span>side lift</span></div>${b.r ? `<div><b>${nf(b.r)}</b><span>counted in</span></div>` : ''}</div>
+  <h3>Sizes on board</h3><div class="sz">${sizes.map((s) => { const e = q(s, 'end') || 0, sd = q(s, 'side') || 0, re = (q(s, 'end', 'received') || 0) + (q(s, 'side', 'received') || 0); return `<span class="blk"><span>${s}</span><b>${nf(e + sd)}</b><small>${sd ? `End ${e} · Side ${sd}` : 'End lift'}</small>${b.r ? `<small>Counted ${re}</small>` : ''}</span>`; }).join('')}<span class="blk tot"><span>All sizes</span><b>${nf(b.e + b.s)}</b><small>${b.s ? `End ${nf(b.e)} · Side ${nf(b.s)}` : 'End lift only'}</small></span></div>`;
+  if (m.ed && l.status !== 'not_booked') h += `<div class="acts"><button class="btn pri" data-a="count-ot" data-id="${l.id}">${b.r ? 'Change the count' : 'Count this load in'}</button></div>`;
+  if (l.notes) h += `<h3>Notes</h3><p style="margin:0">${esc(l.notes)}</p>`;
+  if (l.internal) h += `<div class="warnbox"><b>Only you:</b> ${esc(l.internal)}</div>`;
+  h += `<h3>Updates on this load</h3>${feed(notesFor('ot:' + l.id), m.role === 'supplier' ? 'No updates yet. Post when it loads, ships or its papers are ready.' : 'No updates yet.')}${postBox('ottomans', 'ot:' + l.id, m.boss)}`;
+  return h;
+}
+
+/* ---------------- timber ---------------- */
+function vTimber() {
+  const m = me(), T = D.timber || {}, L = T.loads || [], n = tdy();
+  const subs = [['incoming', 'Incoming']]; if (T.lines) subs.push(['stock', 'Stock']);
+  if (!subs.some((s) => s[0] === VIEW.tb)) VIEW.tb = 'incoming';
+  const open = L.filter((t) => t.status !== 'arrived'), road = open.filter((t) => t.status === 'loaded');
+  const due = road.filter((t) => t.eta && diff(n, day(t.eta)) <= 0);
+  const F = [fig(road.length, 'loads on the road'), fig(open.filter((t) => t.status === 'booked').length, 'booked, to load'), fig(nf(sum(road, (t) => tTotals(t).p)), 'packs on the way'), fig(nf(sum(road, (t) => tTotals(t).m), 1), 'm³ on the way')];
+  if (due.length && m.role !== 'supplier') F.push(fig(due.length, 'due, not checked in'));
+  let body = '';
+  if (VIEW.tb === 'incoming') {
+    const grp = [
+      ['Due or late, not checked in', road.filter((t) => t.eta && diff(n, day(t.eta)) <= 0)],
+      ['On the road', road.filter((t) => !t.eta || diff(n, day(t.eta)) > 0)],
+      ['Booked, still to load', open.filter((t) => t.status === 'booked')],
+      ['Arrived in the last 3 weeks', L.filter((t) => t.status === 'arrived' && diff(day(t.arrived), n) <= 21).reverse()]];
+    const hol = open.filter((t) => HOL[t.eta]);
+    body = (hol.length && m.role !== 'supplier' ? `<div class="card warnbox" style="margin:0">${hol.map((t) => `<b>${esc(tName(t))}</b> would be due on ${HOL[t.eta]} (${fd(t.eta)}).`).join(' ')} Agree the day before it is loaded.</div>` : '') +
+      grp.filter((g) => g[1].length).map(([title, list]) => `<section class="card"><div class="hd"><div><h2>${title}</h2></div><span class="mut sm">${list.length} ${list.length === 1 ? 'load' : 'loads'}</span></div><div class="rows">${list.map(tRow).join('')}</div></section>`).join('') || '<div class="card empty">No loads yet.</div>';
+  } else {
+    body = timberStock();
+  }
+  return `<section class="card hero"><span class="tag">${m.role === 'supplier' ? m.supplier + ' · loads for All Bedding, Bradford' : 'Timber yard · Mount Street, Bradford'}</span><h1>${m.role === 'supplier' ? 'Your loads to Bradford' : 'Timber: every lorry, every pack'}</h1><div class="figs">${F.join('')}</div></section>${seg('tb', subs)}${body}`;
+}
+function tRow(t) {
+  const s = tState(t), x = tTotals(t);
+  return `<button class="row" data-a="open" data-k="tl" data-id="${t.id}" style="--c:${s.c}"><span class="no">${t.seq && t.supplier === 'RiaLine' ? t.seq : '•'}</span><span><b>${esc(tName(t))}</b><small>${t.status === 'booked' ? 'Loads about ' + fd(t.loaded) + ' · due about ' + fd(t.eta) : 'Loaded ' + fd(t.loaded) + (t.eta ? ' → due ' + fd(t.eta) : '')}</small><small>${x.p ? `${x.p} packs · ${nf(x.m, 1)} m³${x.est ? ' (from the order)' : ''}${x.ok ? ` · ${x.ok} ticked off` : ''}` : (t.note ? esc(t.note.slice(0, 90)) : 'Packing list comes on loading day')}</small></span><span class="r">${pill(s.t, s.c, s.k === 'bk')}</span></button>`;
+}
+function lineStock() {
+  const T = D.timber, n = new Date(), out = [];
+  for (const l of T.lines) {
+    const c = T.counts.find((x) => x.line === l.line);
+    const packs = T.packs.filter((p) => p.line === l.line);
+    const loadOf = (p) => T.loads.find((t) => t.id === p.load);
+    const coming = packs.filter((p) => { const t = loadOf(p); return t && t.status === 'loaded'; });
+    let est = null, arr = 0, arrM = 0, used = 0;
+    if (c) {
+      const cd = new Date(c.at);
+      const since = packs.filter((p) => { const t = loadOf(p); return t && t.status === 'arrived' && day(t.arrived) >= new Date(cd.getFullYear(), cd.getMonth(), cd.getDate()); });
+      arr = since.length; arrM = sum(since, (p) => p.m3);
+      used = l.weekly ? l.weekly * Math.max(0, (n - cd) / 864e5) / 7 : 0;
+      est = c.packs * (l.avg || 0) + arrM - used;
+    }
+    out.push({l, c, arr, arrM, used, est, cp: coming.length, cm: sum(coming, (p) => p.m3), cover: est != null && l.weekly ? est / l.weekly : null});
+  }
+  return out;
+}
+function timberStock() {
+  const m = me(), rows = lineStock();
+  const card = (r) => { const {l, c} = r; const cov = r.cover; const col = cov == null ? 'var(--line)' : cov < 2 ? 'var(--bad)' : cov < 4 ? 'var(--warn)' : 'var(--ok)';
+    return `<div class="row two" style="cursor:default;--c:${col}"><span><b>${esc(l.line)}</b><small>${c ? `Counted ${nf(c.packs, c.packs % 1 ? 1 : 0)} packs on ${fds(c.at)}${c.by ? ' by ' + esc(c.by) : ''}${r.arr ? ` · +${r.arr} packs in since` : ''}` : 'No count yet'}${r.cp ? ` · ${r.cp} packs on the way` : ''}</small>${r.est != null && l.weekly ? `<small>About ${nf(Math.max(0, r.est), 0)} m³ now at ${nf(l.weekly, 1)} m³ a week</small><div class="cov" aria-hidden="true"><i style="width:${Math.min(100, Math.max(3, (cov || 0) / 8 * 100))}%;background:${col}"></i></div>` : l.weekly ? `<small>Uses about ${nf(l.weekly, 1)} m³ a week</small>` : l.note ? `<small>${esc(l.note)}</small>` : ''}</span><span class="r">${cov != null ? `<b>${cov < 0 ? '0' : nf(cov, 1)}</b><small>weeks left</small>` : ''}${m.ed ? `<button class="btn sm" data-a="count-line" data-line="${esc(l.line)}" style="margin-top:6px">Count</button>` : ''}</span></div>`; };
+  const L = rows.filter((r) => r.l.sheet === 'L'), B = rows.filter((r) => r.l.sheet === 'B');
+  return `<section class="card"><div class="hd"><div><h2>Long lengths</h2><p class="mut sm">Last count, plus what has arrived since, less the usual weekly use. Count a line to reset it.</p></div></div><div class="rows">${L.map(card).join('')}</div></section>
+  <section class="card"><div class="hd"><div><h2>Blocks and 2×2</h2><p class="mut sm">Rounds and squares are drilled 12 mm.</p></div></div><div class="rows">${B.map(card).join('')}</div></section>`;
+}
+function sheetTl(id) {
+  const t = tbLoads().find((x) => x.id === id); if (!t) return '<p>Not found.</p>';
+  const m = me(), s = tState(t), P = packsOf(id), x = tTotals(t), n = tdy();
+  let pct = 0; if (t.status === 'arrived') pct = 100; else if (t.status === 'loaded' && t.eta) { const run = Math.max(1, diff(day(t.loaded), day(t.eta))); pct = Math.max(0, Math.min(100, diff(day(t.loaded), n) / run * 100)); }
+  let h = `<div class="ph" style="--hd:${s.c}"><div class="t"><h2 id="sh-t">${esc(tName(t))}</h2><p>${esc(s.t)}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+  <div style="--hd:${s.c}"><div class="track"><i style="width:${pct}%"></i><b style="left:${pct}%">${TRUCK}</b></div><div class="ends"><span>${t.est ? 'Loads about' : 'Loaded'}<b>${fd(t.loaded)}</b></span><span style="text-align:right">${t.arrived ? 'Arrived' : t.est ? 'Due about' : 'Due'}<b>${t.arrived ? fd(t.arrived) : t.eta ? fd(t.eta) : 'Not confirmed'}</b></span></div></div>`;
+  if (HOL[t.eta] && t.status !== 'arrived') h += `<div class="warnbox">${fd(t.eta)} is ${HOL[t.eta]}: no delivery that day. Agree the day before it is loaded.</div>`;
+  if (t.note) h += `<p class="mut sm" style="margin:12px 0 0">${esc(t.note)}</p>`;
+  if (x.p) h += `<div class="mfig"><div><b>${x.p}</b><span>packs${x.est ? ' (order)' : ''}</span></div><div><b>${nf(x.m, 1)}</b><span>m³</span></div>${x.pcs ? `<div><b>${nf(x.pcs)}</b><span>pieces</span></div>` : ''}${P.length ? `<div><b>${x.ok}/${x.p}</b><span>ticked off</span></div>` : ''}</div>`;
+  if (m.ed && m.role !== 'supplier') {
+    h += t.status === 'arrived' ? `<div class="acts"><button class="btn" data-a="unarrive" data-id="${t.id}">Undo arrival</button></div>` : t.status === 'loaded' ? `<form class="acts" data-f="arrive" data-id="${t.id}" style="align-items:end"><label class="fld" style="flex:1;min-width:11em">Arrived on<input type="date" name="d" value="${iso(n)}" max="${iso(n)}"></label><button class="btn ok">Mark arrived</button></form>` : '';
+  }
+  if (P.length) {
+    const lines = [...new Set(P.map((p) => p.line))];
+    const lineHtml = (sh, title) => { const ls = lines.filter((ln) => P.find((p) => p.line === ln).sheet === sh); if (!ls.length) return ''; return `<h3>${title}</h3>` + ls.map((ln) => { const pp = P.filter((p) => p.line === ln); const lens = {}; pp.forEach((p) => { lens[p.len] = (lens[p.len] || 0) + 1; }); return `<div class="ln"><span class="nm">${esc(ln)}</span><span class="pk">${pp.length} <small>${pp.length === 1 ? 'pack' : 'packs'}</small></span><div class="lens">${Object.entries(lens).map(([k, v]) => `<span>${esc(k)} × ${v}</span>`).join('')}</div><span class="dt">${nf(sum(pp, (p) => p.m3), 2)} m³ · ${nf(sum(pp, (p) => p.pcs))} pieces${pp[0].drilled ? ' · drilled 12 mm' : ''}</span></div>`; }).join(''); };
+    h += lineHtml('L', 'Long lengths') + lineHtml('B', 'Blocks and 2×2');
+    const canTick = m.ed && m.role !== 'supplier' && t.status !== 'booked';
+    h += `<h3>${canTick ? 'Tick each pack off as it comes off the lorry' : 'Pack numbers'}</h3><div class="ticks">${P.map((p) => `<label class="tick${p.ok ? ' done' : ''}">${canTick ? `<input type="checkbox" data-a="tick" data-id="${p.id}"${p.ok ? ' checked' : ''}>` : `<span aria-hidden="true">${p.ok ? '✓' : '·'}</span>`}<span><b>${esc(p.no || '–')}</b><small> ${esc(p.line)} · ${esc(p.len || '')}</small></span><small>${nf(p.pcs)} pcs · ${p.m3} m³</small></label>`).join('')}</div>`;
+  } else if (t.status === 'booked') h += `<div class="empty" style="margin-top:14px">${m.role === 'supplier' ? 'Post the packing list details below when this lorry is loaded.' : 'Art has booked this lorry but not loaded it yet. Its packs show here once the packing list comes in.'}</div>`;
+  h += `<h3>Updates on this load</h3>${feed(notesFor('tl:' + t.id), m.role === 'supplier' ? 'No updates yet. Post when it loads, and any changes.' : 'No updates yet.')}${postBox('timber', 'tl:' + t.id, m.boss)}`;
+  return h;
+}
+
+/* ---------------- team ---------------- */
+function taskList(list, mine) {
+  if (!list.length) return `<div class="empty">${mine ? 'All clear.' : 'No tasks here.'}</div>`;
+  const m = me(), pc = {high: 'var(--bad)', normal: 'var(--sea)', low: 'var(--mut)'};
+  return `<div class="rows">${list.map((t) => { const late = t.due && t.status !== 'done' && diff(tdy(), day(t.due)) < 0; const canEdit = m.boss || t.by === m.name;
+    return `<div class="row two" style="cursor:default;--c:${t.status === 'done' ? 'var(--ok)' : pc[t.priority]}"><span><b>${esc(t.title)}</b>${t.detail ? `<small>${esc(t.detail)}</small>` : ''}<small>${[t.who ? 'For ' + t.who : (t.assignee === undefined ? '' : 'Not assigned yet'), t.due ? (late ? '<span class="neg">Overdue · was due ' + fds(t.due) + '</span>' : 'Due ' + fd(t.due)) : '', t.by ? 'set by ' + esc(t.by) : '', t.priority === 'high' ? '<b style="display:inline;color:var(--bad);font-size:13px">High priority</b>' : ''].filter(Boolean).join(' · ')}</small></span><span class="r btns">${t.status === 'done' ? `${pill('Done', 'var(--ok)')}<button class="btn sm" data-a="task" data-id="${t.id}" data-s="open">Reopen</button>` : `${t.status === 'doing' ? pill('On it', 'var(--sea)') : ''}<button class="btn sm ok" data-a="task" data-id="${t.id}" data-s="done">Done</button>${t.status === 'open' ? `<button class="btn sm" data-a="task" data-id="${t.id}" data-s="doing">I’m on it</button>` : ''}`}${canEdit && !mine ? `<button class="lnk xs" data-a="edit-task" data-id="${t.id}">Edit</button>` : ''}</span></div>`; }).join('')}</div>`;
+}
+function vTeam() {
+  const m = me(), I = D.internal || {}, T = I.tasks || [];
+  const subs = [['tasks', 'Tasks', T.filter((t) => t.status !== 'done').length], ['issues', 'Issues', (I.issues || []).filter((i) => i.status !== 'done').length], ['updates', 'Updates']]; if (I.payables) subs.push(['money', 'Money']);
+  if (!subs.some((s) => s[0] === VIEW.team)) VIEW.team = 'tasks';
+  let body = '';
+  if (VIEW.team === 'tasks') {
+    const fl = [['mine', 'Mine'], ['open', 'All open'], ['done', 'Done']];
+    const list = VIEW.tf === 'mine' ? T.filter((t) => t.assignee === m.id && t.status !== 'done') : VIEW.tf === 'done' ? T.filter((t) => t.status === 'done') : T.filter((t) => t.status !== 'done');
+    body = `<section class="card"><div class="hd"><div><h2>Tasks</h2><p class="mut sm">${m.boss ? 'Every task. Set one and the person sees it on their Home screen.' : 'Tasks for you and the ones you set.'}</p></div><button class="btn pri" data-a="new-task">New task</button></div>${seg('tf', fl)}<div style="margin-top:10px">${taskList(list)}</div></section>`;
+  } else if (VIEW.team === 'issues') {
+    const sc = {open: 'var(--bad)', chasing: 'var(--warn)', done: 'var(--ok)'};
+    body = `<section class="card"><div class="hd"><div><h2>Issues</h2><p class="mut sm">Open problems on the ottoman import${m.role === 'owner' ? ', including the ones only you see' : ''}.</p></div></div>${(I.issues || []).length ? `<div class="rows">${I.issues.map((i) => `<div class="row two" style="cursor:default;--c:${sc[i.status] || 'var(--mut)'}"><span><b>${esc(i.title)}</b>${i.detail ? `<small>${esc(i.detail)}</small>` : ''}${i.amount != null ? `<small>${gbp(i.amount)}</small>` : ''}</span><span class="r">${pill(i.status[0].toUpperCase() + i.status.slice(1), sc[i.status] || 'var(--mut)')}</span></div>`).join('')}</div>` : '<div class="empty">No issues shared with you.</div>'}</section>`;
+  } else if (VIEW.team === 'updates') {
+    const secs = [m.ot && ['ottomans', 'Ottomans'], m.tb && ['timber', 'Timber'], ['internal', 'General']].filter(Boolean);
+    body = `<div class="grid2"><section class="card"><div class="hd"><div><h2>Post to the team</h2><p class="mut sm">Everyone who can see that section sees it.</p></div></div><form class="post" data-f="note" data-ref=""><label class="fld">Section<select name="sec">${secs.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label><label class="fld">Update<textarea name="b" maxlength="2000"></textarea></label><button class="btn pri">Post update</button></form></section><section class="card"><div class="hd"><div><h2>All updates</h2></div></div>${feed(D.notes || [])}</section></div>`;
+  } else {
+    const P = I.payables || [], G = I.sage;
+    const stc = {open: 'var(--sea)', promised: 'var(--warn)', paid: 'var(--ok)'};
+    body = `${G ? `<section class="card"><div class="hd"><div><h2>Debtors and creditors</h2><p class="mut sm">${esc(G.note || '')}. Updated when a new Sage export comes in.</p></div></div><div class="mfig"><div><b>${gbp(G.debtors, 0)}</b><span>customers owe us</span></div><div><b>${gbp(G.overdue, 0)}</b><span>overdue</span></div><div><b>${gbp(G.over60, 0)}</b><span>over 60 days</span></div><div><b>${gbp(G.creditors, 0)}</b><span>we owe suppliers</span></div></div></section>` : ''}
+    <section class="card"><div class="hd"><div><h2>Supplier payments</h2><p class="mut sm">Timber and other suppliers. AQ is under Ottomans, Money.</p></div>${m.boss ? '<button class="btn pri" data-a="payable">Add payment</button>' : ''}</div><div class="rows">${P.map((p) => `<button class="row two" data-a="payable" data-id="${p.id}" style="--c:${stc[p.status]}"${m.boss ? '' : ' disabled'}><span><b>${esc(p.supplier)} · ${esc(p.ref || '')}</b><small>${p.status === 'paid' ? 'Paid ' + fds(p.paid_on) : p.due ? 'Due ' + fd(p.due) : 'No due date'}${p.note ? ' · ' + esc(p.note) : ''}</small></span><span class="r"><b>${gbp(p.amount, 0)}</b>${pill(p.status === 'open' ? 'To pay' : p.status === 'promised' ? 'Promised' : 'Paid', stc[p.status])}</span></button>`).join('') || '<div class="empty">Nothing recorded.</div>'}</div></section>`;
+  }
+  return `<section class="card hero"><span class="tag">All Bedding Components · ABC Timber</span><h1>Team: tasks, issues and updates</h1><div class="figs">${fig(T.filter((t) => t.status !== 'done').length, 'open tasks')}${fig(T.filter((t) => t.status !== 'done' && t.priority === 'high').length, 'high priority')}${fig(T.filter((t) => t.status !== 'done' && !t.assignee).length, 'not assigned')}${fig((I.issues || []).filter((i) => i.status !== 'done').length, 'open issues')}</div></section>${seg('team', subs)}${body}`;
+}
+function sheetTask(id) {
+  const t = id ? (D.internal.tasks || []).find((x) => x.id === id) : {section: VIEW.tab === 'timber' ? 'timber' : VIEW.tab === 'ottomans' ? 'ottomans' : 'internal', priority: 'normal'};
+  const team = D.team || [];
+  return `<div class="ph"><div class="t"><h2 id="sh-t">${id ? 'Edit task' : 'New task'}</h2><p>The person sees it on their Home screen.</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+  <form class="form" data-f="task" data-id="${id || ''}"><label class="fld">What needs doing<input name="title" maxlength="200" required value="${esc(t.title || '')}"></label><label class="fld">Detail (optional)<textarea name="detail" maxlength="1000">${esc(t.detail || '')}</textarea></label>
+  <div class="two"><label class="fld">For<select name="who"><option value="">Not assigned yet</option>${team.map((p) => `<option value="${p.id}"${t.assignee === p.id ? ' selected' : ''}>${esc(p.name)} · ${esc(ROLES[p.role] || p.role)}</option>`).join('')}</select></label><label class="fld">Due (optional)<input type="date" name="due" value="${esc(t.due || '')}"></label></div>
+  <div class="two"><label class="fld">Section<select name="sec">${[['internal', 'General'], ['ottomans', 'Ottomans'], ['timber', 'Timber']].map(([v, l]) => `<option value="${v}"${t.section === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><label class="fld">Priority<select name="pri">${[['high', 'High'], ['normal', 'Normal'], ['low', 'Low']].map(([v, l]) => `<option value="${v}"${t.priority === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
+  <button class="btn pri">${id ? 'Save task' : 'Set task'}</button></form>`;
+}
+function sheetPayable(id) {
+  const p = id ? (D.internal.payables || []).find((x) => x.id === id) : {status: 'open'};
+  return `<div class="ph"><div class="t"><h2 id="sh-t">${id ? 'Supplier payment' : 'Add a supplier payment'}</h2><p>Only you and the director see these.</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+  <form class="form" data-f="payable" data-id="${id || ''}"><div class="two"><label class="fld">Supplier<input name="sup" list="sups" required value="${esc(p.supplier || '')}"><datalist id="sups"><option>RiaLine</option><option>Moelven</option><option>Ramsey</option><option>Kronospan</option></datalist></label><label class="fld">Invoice or reference<input name="ref" value="${esc(p.ref || '')}"></label></div>
+  <div class="two"><label class="fld">Amount (£)<input name="amt" type="number" inputmode="decimal" step="0.01" min="0.01" required value="${p.amount ?? ''}"></label><label class="fld">Due<input name="due" type="date" value="${esc(p.due || '')}"></label></div>
+  <div class="two"><label class="fld">Status<select name="st">${[['open', 'To pay'], ['promised', 'Promised'], ['paid', 'Paid']].map(([v, l]) => `<option value="${v}"${p.status === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><label class="fld">Paid on<input name="paid" type="date" value="${esc(p.paid_on || '')}"></label></div>
+  <label class="fld">Note<input name="note" maxlength="300" value="${esc(p.note || '')}"></label><button class="btn pri">Save</button></form>`;
+}
+
+/* ---------------- admin ---------------- */
+function vAdmin() {
+  const A = D.admin || {users: [], audit: []}, U = A.users;
+  const badges = (u) => u.role === 'supplier' ? `<span class="chip">${esc(u.supplier)} loads only</span>${u.mo ? ' <span class="chip">their account</span>' : ''}` : [u.ot && 'Ottomans', u.tb && 'Timber', u.in && 'Team', u.mo && 'Money', u.ed ? 'Can update' : 'View only'].filter(Boolean).map((b) => `<span class="chip">${b}</span>`).join(' ');
+  return `<section class="card hero"><span class="tag">Only you see this</span><h1>Who can get in, and what they see</h1><p>You make every login. Each person sees only the sections you switch on, and the server checks it on every screen, not just the menu.</p><div class="figs">${fig(U.filter((u) => u.active).length, 'active logins')}${fig(U.filter((u) => u.role === 'supplier' && u.active).length, 'suppliers')}${fig(U.filter((u) => u.last && (Date.now() - new Date(u.last)) < 864e5).length, 'used today')}</div></section>
+  <div class="grid2"><section class="card"><div class="hd"><div><h2>People</h2></div><button class="btn pri" data-a="user">Add a login</button></div><div class="rows">${U.map((u) => `<button class="row two" data-a="user" data-id="${u.id}" style="--c:${u.active ? (u.role === 'supplier' ? 'var(--warn)' : 'var(--sea)') : 'var(--line)'}"><span><b>${esc(u.name)} <span class="mut" style="font-weight:500">@${esc(u.username)}</span></b><small>${esc(u.role === 'supplier' ? 'Supplier · ' + u.supplier : ROLES[u.role] || u.role)}${u.phone ? ' · ' + esc(u.phone) : ''}</small><small style="margin-top:4px">${badges(u)}</small></span><span class="r">${u.active ? '' : pill('Switched off', 'var(--mut)')}<small>${u.last ? 'Last in ' + esc(ft(u.last)) : 'Never signed in'}</small></span></button>`).join('')}</div></section>
+  <section class="card"><div class="hd"><div><h2>Activity</h2><p class="mut sm">Every change anyone makes.</p></div></div>${A.audit.length ? `<div class="rows">${A.audit.slice(0, 40).map((a) => `<div class="row two" style="cursor:default;padding:9px 12px"><span><b style="font-size:15px">${esc(a.name || 'System')}</b><small>${esc(auditText(a))}</small></span><span class="r xs mut">${esc(ft(a.at))}</span></div>`).join('')}</div>` : '<div class="empty">Nothing yet.</div>'}</section></div>
+  <section class="card"><div class="hd"><div><h2>Questions people asked</h2><p class="mut sm">Every Ask anything question and the answer it got.</p></div></div>${(A.asks || []).length ? `<div class="feed">${A.asks.slice(0, 30).map((x) => `<div class="msg"><div class="w"><b>${esc(x.name || '')}</b><span>${esc(ft(x.at))}</span></div><p><b>${esc(x.q)}</b></p><p class="sm mut">${esc((x.a || '').slice(0, 400))}${(x.a || '').length > 400 ? '…' : ''}</p></div>`).join('')}</div>` : '<div class="empty">No questions yet.</div>'}</section>
+  <section class="card"><h2>Putting it on their phones</h2><p class="mut" style="margin:6px 0 0">Send them the link with their username and password (the Copy button after you add someone does this). On iPhone they open it in Safari, tap Share, then Add to Home Screen. On Android, Chrome offers Install app. It then opens like any other app, and stays signed in.</p></section>`;
+}
+function auditText(a) {
+  const d = a.detail || {};
+  switch (a.action) {
+    case 'owner.claim': return 'Set the system up as owner';
+    case 'user.create': return `Added ${d.name || d.username} (${d.role === 'supplier' ? 'supplier, ' + d.supplier : ROLES[d.role] || d.role})`;
+    case 'user.update': return `Changed ${d.username}${d.password_changed ? ', new password' : ''}`;
+    case 'user.disable': return `Switched off ${d.username}`; case 'user.enable': return `Switched on ${d.username}`;
+    case 'ottoman.move': return `${d.qty > 0 ? '+' : ''}${d.qty} × ${d.size} ${d.lift}: ${REASONS[d.reason] || d.reason}${d.ref ? ' (' + d.ref + ')' : ''}`;
+    case 'ottoman.receive': return `Counted in ottoman load ${d.load} (${d.order})`;
+    case 'timber.arrive': return `Marked ${d.supplier} ${d.ref || ''} arrived ${d.date ? fds(d.date) : ''}`;
+    case 'timber.arrive_undo': return `Undid arrival of ${d.supplier} ${d.ref || ''}`;
+    case 'timber.count': return `Counted ${d.line}: ${d.packs} packs`;
+    case 'task.create': return `Set task: ${d.title}`; case 'task.update': return `Changed task: ${d.title}`;
+    case 'task.done': return `Finished: ${d.title}`; case 'task.doing': return `Started: ${d.title}`; case 'task.open': return `Reopened: ${d.title}`;
+    case 'note.add': return `Posted an update${d.ref ? ' on ' + refLabel(d.ref) : ''}`;
+    case 'payable.save': return `Supplier payment: ${d.supplier} ${gbp(d.amount, 0)} (${d.status})`;
+    default: return a.action;
+  }
+}
+const genPw = () => { const w = ['oak', 'pine', 'ash', 'birch', 'cedar', 'elm', 'larch', 'maple', 'teak', 'yew', 'beech', 'spruce'], a = new Uint32Array(3); crypto.getRandomValues(a); return w[a[0] % w.length] + '-' + w[a[1] % w.length] + '-' + String(1000 + a[2] % 9000); };
+function sheetUser(id) {
+  const u = id ? D.admin.users.find((x) => x.id === id) : {role: 'manager', ot: true, tb: true, in: true, mo: false, ed: true, active: true};
+  const own = u.role === 'owner', roles = Object.keys(ROLES).filter((r) => r !== 'owner');
+  return `<div class="ph"><div class="t"><h2 id="sh-t">${id ? esc(u.name) : 'Add a login'}</h2><p>${id ? '@' + esc(u.username) + (u.active ? '' : ' · switched off') : 'They sign in with this username and password on any phone or computer.'}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+  <form class="form" data-f="user" data-id="${id || ''}">
+  <div class="two"><label class="fld">Name<input name="name" required value="${esc(u.name || '')}" autocomplete="off"></label><label class="fld">Username<input name="username" required value="${esc(u.username || '')}" autocapitalize="none" autocomplete="off" spellcheck="false"></label></div>
+  ${own ? '<input type="hidden" name="role" value="owner">' : `<div class="two"><label class="fld">Role<select name="role">${roles.map((r) => `<option value="${r}"${u.role === r ? ' selected' : ''}>${ROLES[r]}</option>`).join('')}</select></label><label class="fld" id="sup-f"${u.role === 'supplier' ? '' : ' hidden'}>Which supplier<select name="supplier">${['AQ', 'RiaLine', 'Moelven', 'Ramsey'].map((s) => `<option${u.supplier === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label></div>`}
+  ${own ? '' : `<div id="flags"${u.role === 'supplier' ? ' hidden' : ''} class="form" style="gap:8px">${tog('u-ot', 'Ottomans', 'Containers, ottoman stock', u.ot)}${tog('u-tb', 'Timber', 'Lorries, packs, timber stock', u.tb)}${tog('u-in', 'Team', 'Tasks, issues and updates', u.in)}${tog('u-ed', 'Can update', 'Count loads in, tick packs, log stock', u.ed)}</div>${tog('u-mo', 'Money', 'Prices, invoices and payments. For a supplier: their own account only.', u.mo)}`}
+  <label class="fld">Phone (optional)<input name="phone" inputmode="tel" value="${esc(u.phone || '')}"></label>
+  <label class="fld">${id ? 'New password (leave blank to keep the current one)' : 'Password'}<span class="pw"><input name="pw" id="u-pw" type="text" autocomplete="new-password" spellcheck="false" ${id ? '' : 'required'} minlength="8"><button type="button" data-a="genpw">Make one</button></span></label>
+  <p class="err" id="u-err" role="alert"></p>
+  <button class="btn pri">${id ? 'Save changes' : 'Create login'}</button></form>
+  ${id && !own ? `<div class="acts"><button class="btn ${u.active ? 'bad' : 'ok'}" data-a="active" data-id="${id}" data-v="${u.active ? 0 : 1}">${u.active ? 'Switch off this login' : 'Switch this login back on'}</button></div><p class="mut xs">Switching off signs them out at once. Nothing they did is lost.</p>` : ''}`;
+}
+function credsSheet(name, user, pw) {
+  const link = location.origin + location.pathname;
+  const text = `ABC OS (All Bedding Components)\n${link}\nUsername: ${user}\nPassword: ${pw}\n\nOpen the link, sign in, then add it to your home screen.`;
+  SHEET = {k: 'creds', live: false};
+  $('pane').innerHTML = `<div class="ph"><div class="t"><h2 id="sh-t">${esc(name)} can sign in now</h2><p>Send these to them yourself. The password isn’t shown again.</p></div><button class="x" data-a="close" aria-label="Close">×</button></div><div class="creds" id="creds">${esc(text)}</div><div class="acts"><button class="btn pri" data-a="copy">Copy</button><button class="btn" data-a="close">Done</button></div>`;
+}
+
+/* ---------------- me / install ---------------- */
+function sheetMe() {
+  const m = me(), ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  return `<div class="ph"><div class="t"><h2 id="sh-t">${esc(m.name)}</h2><p>@${esc(m.username)} · ${esc(m.role === 'supplier' ? 'Supplier · ' + m.supplier : ROLES[m.role] || m.role)}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div>
+  ${standalone ? '' : `<h3>Put ABC OS on your phone</h3>${deferredInstall ? '<button class="btn pri" data-a="install">Install app</button>' : ios ? '<p style="margin:0">In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>' : '<p style="margin:0">In Chrome, open the ⋮ menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>'}`}
+  <h3>Change your password</h3><form class="form" data-f="pw"><label class="fld">New password<span class="pw"><input name="p1" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-a="peek2">Show</button></span></label><label class="fld">Type it again<input name="p2" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn pri">Change password</button></form>
+  <h3>Sign out</h3><button class="btn bad" data-a="signout">Sign out of this phone</button>`;
+}
+
+/* ---------------- sheet plumbing ---------------- */
+let lastFocus = null;
+function openSheet(k, id, live = true) { lastFocus = document.activeElement; SHEET = {k, id, live, counting: false}; drawSheet(); $('sheet').hidden = false; $('pane').scrollTop = 0; document.body.style.overflow = 'hidden'; setTimeout(() => { const x = $('pane').querySelector('.x'); if (x) x.focus(); }, 30); }
+function drawSheet() {
+  if (!SHEET) return; const st = $('pane').scrollTop;
+  const html = {ot: () => sheetOt(SHEET.id, SHEET.counting), tl: () => sheetTl(SHEET.id), task: () => sheetTask(SHEET.id), payable: () => sheetPayable(SHEET.id), user: () => sheetUser(SHEET.id), me: sheetMe}[SHEET.k];
+  if (!html) return; $('pane').innerHTML = html(); $('pane').scrollTop = st;
+}
+function closeSheet() { SHEET = null; $('sheet').hidden = true; $('pane').innerHTML = ''; document.body.style.overflow = ''; if (lastFocus && lastFocus.isConnected) lastFocus.focus(); }
+$('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) closeSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && SHEET) closeSheet(); });
+
+/* ---------------- clicks ---------------- */
+document.addEventListener('click', async (e) => {
+  const tabA = e.target.closest('.tabbar a[data-tab]');
+  if (tabA) { e.preventDefault(); VIEW.tab = tabA.dataset.tab; history.replaceState(null, '', '#' + VIEW.tab); render(); scrollTo(0, 0); return; }
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id;
+  if (a === 'tick') return; // handled on change
+  if (el.tagName === 'BUTTON' || el.tagName === 'A') e.preventDefault();
+  switch (a) {
+    case 'peek': { const i = $(el.dataset.for); i.type = i.type === 'password' ? 'text' : 'password'; el.textContent = i.type === 'password' ? 'Show' : 'Hide'; break; }
+    case 'peek2': { const f = el.closest('form'); ['p1', 'p2'].forEach((n) => { f[n].type = f[n].type === 'password' ? 'text' : 'password'; }); el.textContent = f.p1.type === 'password' ? 'Show' : 'Hide'; break; }
+    case 'setup': $('f-login').hidden = true; $('f-setup').hidden = false; $('su-c').focus(); break;
+    case 'tologin': $('f-setup').hidden = true; $('f-login').hidden = false; break;
+    case 'refresh': await load(); toast('Up to date'); break;
+    case 'me': openSheet('me', null, false); break;
+    case 'seg': VIEW[el.dataset.k] = el.dataset.v; render(); break;
+    case 'go': VIEW.tab = el.dataset.tab; if (el.dataset.k) VIEW[el.dataset.k] = el.dataset.v; history.replaceState(null, '', '#' + VIEW.tab); render(); scrollTo(0, 0); break;
+    case 'open': openSheet(el.dataset.k, Number(id)); break;
+    case 'close': closeSheet(); break;
+    case 'count-ot': SHEET.counting = true; SHEET.live = false; drawSheet(); break;
+    case 'unarrive': if (await act(el, () => rpc('abc_timber_arrive', {p_load: Number(id), p_date: null, p_undo: true}), 'Arrival undone')) drawSheet(); break;
+    case 'count-line': countLine(el.dataset.line); break;
+    case 'task': await act(el, () => rpc('abc_task_status', {p_id: Number(id), p_status: el.dataset.s}), el.dataset.s === 'done' ? 'Done. Nice one.' : 'Saved'); break;
+    case 'new-task': openSheet('task', null, false); break;
+    case 'edit-task': openSheet('task', Number(id), false); break;
+    case 'payable': if (me().boss) openSheet('payable', id ? Number(id) : null, false); break;
+    case 'user': openSheet('user', id || null, false); break;
+    case 'genpw': { const i = $('u-pw'); i.value = genPw(); i.type = 'text'; break; }
+    case 'active': if (await act(el, () => rpc('abc_admin_active', {p_id: id, p_active: el.dataset.v === '1'}), el.dataset.v === '1' ? 'Switched back on' : 'Switched off and signed out')) closeSheet(); break;
+    case 'copy': { const t = $('creds').textContent; try { await navigator.clipboard.writeText(t); toast('Copied. Paste it into WhatsApp.'); } catch (x) { const r = document.createRange(); r.selectNodeContents($('creds')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected: copy it from your phone’s menu.'); } break; }
+    case 'install': if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; closeSheet(); } break;
+    case 'ask-s': ask(el.dataset.q); break;
+    case 'signout': { const t = S && S.at; dropSession(); closeSheet(); if (t) fetch(CFG.url + '/auth/v1/logout?scope=local', {method: 'POST', headers: {apikey: CFG.key, Authorization: 'Bearer ' + t}}).catch(() => {}); showGate('Signed out.'); break; }
+  }
+});
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.matches('input[data-a="tick"]')) {
+    const ok = t.checked, lab = t.closest('.tick'); lab.classList.toggle('done', ok);
+    try { await rpc('abc_timber_pack', {p_pack: Number(t.dataset.id), p_ok: ok}); const p = D.timber.packs.find((x) => x.id === Number(t.dataset.id)); if (p) p.ok = ok;
+      const tl = SHEET && tbLoads().find((x) => x.id === SHEET.id); if (tl) { const x = tTotals(tl); if (x.ok === x.p && tl.status !== 'arrived') toast('All ' + x.p + ' packs ticked. Mark the load arrived.'); }
+    } catch (er) { t.checked = !ok; lab.classList.toggle('done', !ok); toast(er.message, true); }
+  }
+  if (t.name === 'role' && t.closest('form[data-f="user"]')) {
+    const f = t.closest('form'), r = t.value, p = PRESET[r] || [0, 0, 0, 0, 0];
+    $('sup-f').hidden = r !== 'supplier'; $('flags').hidden = r === 'supplier';
+    ['u-ot', 'u-tb', 'u-in', 'u-mo', 'u-ed'].forEach((k, i) => { $(k).checked = !!p[i]; });
+    if (!f.dataset.id && !f.username.value && f.name.value) f.username.value = f.name.value.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  }
+  if (t.name === 'name' && t.closest('form[data-f="user"]') && !t.closest('form').dataset.id) { const f = t.closest('form'); if (!f.username.value) f.username.value = t.value.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9._-]/g, ''); }
+});
+function countLine(line) {
+  const l = D.timber.lines.find((x) => x.line === line), c = D.timber.counts.find((x) => x.line === line);
+  lastFocus = document.activeElement; SHEET = {k: 'count', live: false};
+  $('pane').innerHTML = `<div class="ph"><div class="t"><h2 id="sh-t">Count ${esc(line)}</h2><p>${c ? 'Last count ' + nf(c.packs, c.packs % 1 ? 1 : 0) + ' packs on ' + fds(c.at) : 'No count yet'}${l.avg ? ' · a pack is about ' + nf(l.avg, 2) + ' m³' : ''}</p></div><button class="x" data-a="close" aria-label="Close">×</button></div><form class="form" data-f="count" data-line="${esc(line)}"><label class="fld">Packs in the yard now (halves are fine: 3.5)<input name="packs" type="number" inputmode="decimal" step="0.5" min="0" max="999" required></label><label class="fld">Note (optional)<input name="note" maxlength="200" placeholder="e.g. 2 part packs by saw 1"></label><button class="btn pri">Save count</button></form>`;
+  $('sheet').hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('pane').querySelector('input').focus(), 30);
+}
+
+/* ---------------- forms ---------------- */
+document.addEventListener('submit', async (e) => {
+  const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault();
+  const b = f.querySelector('button:not([type=button])'), k = f.dataset.f, v = (n) => (f[n] ? f[n].value : '');
+  switch (k) {
+    case 'ask': { const q = v('q'); if (!q.trim()) return; f.q.value = ''; ask(q); break; }
+    case 'note': {
+      const body = v('b').trim(); if (!body) { toast('Write something first.', true); return; }
+      const cb = f.querySelector('#to-sup');
+      if (await act(b, () => rpc('abc_note_add', {p_section: f.dataset.sec || v('sec'), p_ref: f.dataset.ref || null, p_body: body, p_to_supplier: !!(cb && cb.checked)}), 'Posted')) { f.reset(); if (SHEET && (SHEET.k === 'ot' || SHEET.k === 'tl')) drawSheet(); else render(); }
+      break;
+    }
+    case 'move': if (await act(b, () => rpc('abc_ottoman_move', {p_size: v('size'), p_lift: v('lift'), p_qty: Number(v('qty')), p_reason: v('reason'), p_ref: v('ref')}), 'Stock saved')) f.reset(); break;
+    case 'receive': {
+      const counts = [...f.querySelectorAll('input[name*="|"]')].filter((i) => i.value !== '').map((i) => { const [lift, size] = i.name.split('|'); return {lift, size, qty: Number(i.value)}; });
+      if (!counts.length) { toast('Enter at least one count.', true); return; }
+      if (await act(b, () => rpc('abc_ottoman_receive', {p_load: Number(f.dataset.id), p_counts: counts}), 'Count saved. Stock updated.')) { SHEET.counting = false; SHEET.live = true; drawSheet(); render(); }
+      break;
+    }
+    case 'arrive': if (await act(b, () => rpc('abc_timber_arrive', {p_load: Number(f.dataset.id), p_date: v('d'), p_undo: false}), 'Marked arrived')) drawSheet(); break;
+    case 'count': if (await act(b, () => rpc('abc_timber_count', {p_line: f.dataset.line, p_packs: Number(v('packs')), p_note: v('note')}), 'Count saved')) closeSheet(); break;
+    case 'task': if (await act(b, () => rpc('abc_task_save', {p_id: f.dataset.id ? Number(f.dataset.id) : null, p_title: v('title'), p_detail: v('detail'), p_section: v('sec'), p_assignee: v('who') || null, p_due: v('due') || null, p_priority: v('pri')}), 'Task saved')) closeSheet(); break;
+    case 'payable': if (await act(b, () => rpc('abc_payable_save', {p_id: f.dataset.id ? Number(f.dataset.id) : null, p_supplier: v('sup'), p_ref: v('ref'), p_amount: Number(v('amt')), p_due: v('due') || null, p_status: v('st'), p_paid_on: v('paid') || null, p_note: v('note')}), 'Saved')) closeSheet(); break;
+    case 'user': {
+      const isNew = !f.dataset.id, pw = v('pw'), role = v('role'), er = $('u-err'); er.textContent = '';
+      if (isNew && pw.length < 8) { er.textContent = 'The password needs 8 or more characters. Tap Make one for a good one.'; return; }
+      if (!isNew && pw && pw.length < 8) { er.textContent = 'The new password needs 8 or more characters.'; return; }
+      const chk = (id) => { const x = $(id); return x ? x.checked : false; };
+      b.disabled = true;
+      try {
+        await rpc('abc_admin_user', {p_id: f.dataset.id || null, p_username: v('username').trim().toLowerCase(), p_name: v('name'), p_role: role, p_supplier: role === 'supplier' ? v('supplier') : null,
+          p_ottomans: chk('u-ot'), p_timber: chk('u-tb'), p_internal: chk('u-in'), p_money: chk('u-mo'), p_edit: chk('u-ed'), p_phone: v('phone'), p_password: pw || null});
+        await load(true);
+        if (pw) credsSheet(v('name'), v('username').trim().toLowerCase(), pw); else { toast('Saved'); closeSheet(); }
+      } catch (x) { er.textContent = x.message; } finally { b.disabled = false; }
+      break;
+    }
+    case 'pw': {
+      if (v('p1').length < 8) { toast('Use 8 or more characters.', true); return; }
+      if (v('p1') !== v('p2')) { toast('The two passwords don’t match.', true); return; }
+      b.disabled = true;
+      try { await authCall('user', {password: v('p1')}, 'PUT', await token()); toast('Password changed'); closeSheet(); }
+      catch (x) { toast(x.message, true); } finally { b.disabled = false; }
+      break;
+    }
+  }
+});
+
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && e.target.matches('.composer textarea')) { e.preventDefault(); e.target.form.requestSubmit(); } });
+document.addEventListener('input', (e) => { if (e.target.matches('.composer textarea')) { e.target.style.height = 'auto'; e.target.style.height = Math.min(140, e.target.scrollHeight) + 'px'; } });
+/* ---------------- keep fresh, install, start ---------------- */
+setInterval(() => { if (S && D && document.visibilityState === 'visible') load(true); }, 60e3);
+document.addEventListener('visibilitychange', () => { if (S && D && document.visibilityState === 'visible' && Date.now() - lastOk > 30e3) load(true); });
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (S) start(); else showGate();
+}
+</script>
+</body>
+</html>
